@@ -7,4 +7,7 @@ export default defineCliConfig({
   },
   // Deployed with `yarn deploy` to https://verhaal-staging.sanity.studio
   studioHost: 'verhaal-staging',
+  deployment: {
+    appId: 'dd0zzq8xle2necsyyxz7tasd',
+  },
 })
