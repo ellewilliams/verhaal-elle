@@ -25,7 +25,7 @@ interface ProjectQueryResult {
 export const useAllProjectQuery = (): ProjectQueryResult => {
   const data = useStaticQuery(graphql`
     query {
-      allSanityProject(sort: { fields: [order], order: ASC }) {
+      allSanityProject(sort: { orderRank: ASC }) {
         nodes {
 					order
           id

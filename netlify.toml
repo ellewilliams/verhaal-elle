@@ -7,3 +7,7 @@
   for = "/*"
     [headers.values]
     Access-Control-Allow-Origin = "*"
+# Branch deploys of `staging` (the reskin preview) read from the Sanity `staging` dataset.
+# This only applies to the staging branch, so it's safe to merge into main.
+[context.staging.environment]
+  SANITY_DATASET = "staging"

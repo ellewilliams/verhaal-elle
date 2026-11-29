@@ -1,3 +1,5 @@
+import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list"
+
 export default {
   name: "project",
   type: "document",
@@ -54,20 +56,17 @@ export default {
       },
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
+    // Legacy numeric order from the v2 order-documents plugin. Kept so old data stays valid;
+    // ordering is now driven by orderRank (drag and drop in the Projects list).
     {
       name: "order",
       title: "Order",
       type: "number",
       hidden: true,
     },
+    orderRankField({ type: "project" }),
   ],
-  orderings: [
-    {
-      title: "Manual order",
-      name: "manualOrder",
-      by: [{ field: "order", direction: "asc" }],
-    },
-  ],
+  orderings: [orderRankOrdering],
   preview: {
     select: {
       media: "featureImage",
