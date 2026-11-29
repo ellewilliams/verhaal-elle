@@ -32,4 +32,7 @@ export default {
     heading: "Artists & Collaborators",
     shortDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum nec tincidunt sem. Sed sodales nunc non ullamcorper semper.",
   },
+  preview: {
+    prepare: () => ({ title: "Artist Page" }),
+  },
 }

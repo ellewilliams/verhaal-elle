@@ -41,4 +41,7 @@ export default {
     heading: "Featured",
     shortDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum nec tincidunt sem. Sed sodales nunc non ullamcorper semper.",
   },
+  preview: {
+    prepare: () => ({ title: "Press Page" }),
+  },
 }

@@ -38,4 +38,11 @@ export default {
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
   ],
+  preview: {
+    select: { title: "award", project: "project", year: "year" },
+    prepare: ({ title, project, year }: { title?: string; project?: string; year?: number }) => ({
+      title,
+      subtitle: [project, year].filter(Boolean).join(" · "),
+    }),
+  },
 }

@@ -46,4 +46,7 @@ export default {
     shortDescription: "Verhaal is an architecture and interior studio founded in 2016 by Neydine Bak and Dewald Struwig in Sydney, Australia.",
     peopleHeading: "People",
   },
+  preview: {
+    prepare: () => ({ title: "About Page" }),
+  },
 }

@@ -32,4 +32,7 @@ export default {
     carouselSpeed: 6000,
     carouselAutoPlay: true,
   },
+  preview: {
+    prepare: () => ({ title: "Home Page" }),
+  },
 }
