@@ -99,18 +99,9 @@ export const Navigation = () => {
               <p className="copyright">
                 &copy; {new Date().getFullYear()} Verhaal.
                 <br></br>
-                Brand by{" "}
+                Brand and Website by{" "}
                 <a href="https://ellewilliams.com" target="_blank" rel="noreferrer">
                   Elle Williams Studio
-                </a>
-                .<br></br>
-                Website by{" "}
-                <a href="https://ellewilliams.com" target="_blank" rel="noreferrer">
-                  Elle Williams Studio
-                </a>{" "}
-                &{" "}
-                <a href="https://srrycmpny.com" target="_blank" rel="noreferrer">
-                  Sorry Company
                 </a>
                 .
               </p>
