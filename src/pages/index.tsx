@@ -3,15 +3,20 @@ import Layout from "../components/layout"
 import SEO from "../components/seo"
 import { GatsbyImage } from "gatsby-plugin-image"
 import { useIndexPageQuery } from "../queries/useIndexPageQuery"
+import Lenis from "lenis"
+import "lenis/dist/lenis.css"
 
-// The images are rendered twice. Once you scroll into the second copy, the page jumps
-// back by exactly one copy's height, so scrolling down loops forever without a seam.
-const useInfiniteScrollLoop = (count: number) => {
+// Smooth mouse-wheel scrolling (Lenis) plus an endless loop of the image stack.
+// - Wheel input is eased; touch/trackpad stay native. Lenis turns smoothing off for
+//   people with "reduce motion" enabled.
+// - The images are rendered twice. Once you scroll into the second copy, the position
+//   (Lenis's and the browser's) jumps back by one copy's height, which looks seamless.
+const useSmoothLoopingScroll = (count: number) => {
   React.useEffect(() => {
     if (count === 0) return
 
+    const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
     let loopHeight = 0
-    let ticking = false
 
     const measure = () => {
       const images = document.querySelectorAll<HTMLElement>(".home-image")
@@ -21,23 +26,20 @@ const useInfiniteScrollLoop = (count: number) => {
         first && second ? second.getBoundingClientRect().top - first.getBoundingClientRect().top : 0
     }
 
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        ticking = false
-        if (loopHeight > 0 && window.scrollY >= loopHeight) {
-          window.scrollTo({ top: window.scrollY - loopHeight, behavior: "instant" as ScrollBehavior })
-        }
-      })
-    }
+    const unsubscribe = lenis.on("scroll", () => {
+      if (loopHeight > 0 && lenis.animatedScroll >= loopHeight) {
+        lenis.targetScroll -= loopHeight
+        lenis.animatedScroll -= loopHeight
+        window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" as ScrollBehavior })
+      }
+    })
 
     measure()
-    window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", measure)
     return () => {
-      window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", measure)
+      unsubscribe()
+      lenis.destroy()
     }
   }, [count])
 }
@@ -47,7 +49,7 @@ const IndexPage = () => {
   const blocks = (sanityIndexPage.carouselBlocks ?? []).filter((block) => block.image?.asset?.gatsbyImageData)
   const displayHeading = sanityIndexPage.displayHeading
 
-  useInfiniteScrollLoop(blocks.length)
+  useSmoothLoopingScroll(blocks.length)
 
   return (
     <Layout className="home">
