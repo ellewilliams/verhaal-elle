@@ -9,8 +9,6 @@ interface QueryResult {
         url: string
       }
     }
-    carouselSpeed: number
-    carouselAutoPlay: boolean
     carouselBlocks: {
       _key: string
       _type: "landscapeBlock"
@@ -32,8 +30,6 @@ export const useIndexPageQuery = (): QueryResult => {
             url
           }
         }
-        carouselSpeed
-        carouselAutoPlay
         carouselBlocks {
           ... on SanityLandscapeBlock {
             _key
@@ -42,9 +38,9 @@ export const useIndexPageQuery = (): QueryResult => {
               alt
               asset {
                 gatsbyImageData(
+                  layout: FULL_WIDTH
                   placeholder: NONE
                   formats: [AUTO, WEBP]
-                  width: 2000
                 )
               }
             }

@@ -1,8 +1,5 @@
 .container-scope-home {
   position: relative;
-  padding-bottom: var(--spacer-5);
-  overflow:hidden!important;
-  height: 100vh;
 
   .container-fluid {
     @include media-breakpoint-up(md) {
@@ -39,47 +36,10 @@
   }
 }
 
-.container-marquee {
-  position: absolute;
-  width: 100%;
-  top: 0;
-  left: 0;
-}
-
-.marquee {
-  animation: marquee 80s linear 0.1s infinite;
-  -webkit-animation: marquee 80s 0.1s linear infinite;
-}
-
-.marquee-item {
-  padding: 0;
-  margin-bottom: 0!important;
-
-  .gatsby-image-wrapper {
-    margin-bottom: 2rem!important;
-    width: 100%;
-    @include media-breakpoint-up(md) {
-      margin-bottom: 5rem!important;
-    }
-		@include media-breakpoint-up(xl) {
-      margin-bottom: 6rem!important;
-    }
-  }
-}
-
-.landscape.flex-row-reverse .marquee-item:nth-of-type(2) {
-  margin-left: 0!important;
-  margin-right: 50%;
-}
-
-
-@keyframes marquee {
-  0% { 
-    -webkit-transform: translateY(0%);
-    transform: translateY(0%);
-  }
-  100% { 
-    -webkit-transform: translateY(-50%);
-    transform: translateY(-50%);
-  }
+// Home images: whole image (never cropped), edge to edge, stacked with no gaps.
+// The negative margin only cancels the page's side padding so images reach the screen edges.
+.home-image {
+  display: block;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }

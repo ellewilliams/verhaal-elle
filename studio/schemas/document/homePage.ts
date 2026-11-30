@@ -10,28 +10,14 @@ export default {
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
     {
+      // Field name kept from the old carousel so existing content still matches.
       name: "carouselBlocks",
-      title: "Carousel Blocks",
+      title: "Images",
+      description: "Full-width images, stacked down the page in this order",
       type: "array",
       of: [{ type: "landscapeBlock" }],
-    },
-    {
-      name: "carouselSpeed",
-      title: "Caousel Speed",
-      type: "number",
-      validation: (Rule: { required: () => void; }) => Rule.required(),
-    },
-    {
-      name: "carouselAutoPlay",
-      type: "boolean",
-      title: "Carousel Auto Play",
-      validation: (Rule: { required: () => void; }) => Rule.required(),
     }
   ],
-  initialValue: {
-    carouselSpeed: 6000,
-    carouselAutoPlay: true,
-  },
   preview: {
     prepare: () => ({ title: "Home Page" }),
   },
