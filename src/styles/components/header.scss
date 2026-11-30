@@ -2,8 +2,8 @@
 header {
   position: fixed;
   z-index: 10;
-  width: calc(100% - var(--spacer-6));
-  margin: 0 var(--spacer-4);
+  width: calc(100% - 2 * var(--edge-x));
+  margin: 0 var(--edge-x);
 
   .container-fluid {
     padding-left: 0px;
@@ -11,16 +11,7 @@ header {
   }
 
   @include media-breakpoint-up(sm) {
-    width: calc(100% - var(--spacer-9));
     margin: 0;
-  }
-
-  @include media-breakpoint-up(md) {
-    width: calc(100% - var(--spacer-9));
-  }
-
-  @include media-breakpoint-up(xl) {
-    width: calc(100% - var(--spacer-11));
   }
 }
 

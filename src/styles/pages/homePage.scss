@@ -1,24 +1,10 @@
 .container-scope-home {
   position: relative;
   padding: 0;
-  margin-top: 0;
-
-  // Edge insets.
-  --home-edge-x: min(var(--spacer-4), 60px);
-  --home-edge-y: min(calc(var(--spacer-4) - 5px), 40px);
-  @include media-breakpoint-up(sm) {
-    --home-edge-x: min(var(--spacer-6), 60px);
-    --home-edge-y: min(calc(var(--spacer-6) - 5px), 40px);
-  }
-  @include media-breakpoint-up(xl) {
-    --home-edge-x: min(var(--spacer-7), 60px);
-    --home-edge-y: min(var(--spacer-6), 40px);
-  }
 
   header {
-    top: var(--home-edge-y);
-    left: var(--home-edge-x);
-    width: calc(100% - 2 * var(--home-edge-x));
+    top: var(--edge-y);
+    left: var(--edge-x);
     margin: 0;
   }
 
@@ -41,9 +27,9 @@
   .display-heading {
     position: fixed;
     z-index: 3;
-    left: var(--home-edge-x);
-    bottom: var(--home-edge-y);
-    width: 60vw;
+    left: var(--edge-x);
+    bottom: var(--edge-y);
+    width: 50vw;
 
     svg {
       display: block;

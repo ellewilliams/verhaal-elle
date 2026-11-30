@@ -66,6 +66,17 @@ $headings-font-family: "Gibson";
   --spacer-10: calc(1rem * 7);
   --spacer-11: calc(1rem * 8);
 	--spacer-12: calc(1rem * 9);
+  --edge-x: var(--spacer-4);
+  --edge-y: 20px;
+
+  @include media-breakpoint-up(sm) {
+    --edge-x: var(--spacer-6);
+    --edge-y: 40px;
+  }
+
+  @include media-breakpoint-up(xl) {
+    --edge-x: 60px;
+  }
 }
 
 ::selection {

@@ -9,12 +9,7 @@
 }
 
 .content-wrapper {
-  padding: var(--spacer-6) var(--spacer-6) 0;
-  margin-top: -5px;
-  @include media-breakpoint-up(xl) {
-  padding: var(--spacer-5) var(--spacer-6) 0;
-  margin-top: 0px;
-  }
+  padding: var(--edge-y) var(--edge-x) 0;
   overflow: hidden;
   z-index: 2;
   background-color: $primary;
@@ -45,12 +40,8 @@
     }
   }
 
-  @include media-breakpoint-up(xl) {
-    padding: var(--spacer-6) var(--spacer-7) 0 var(--spacer-7);
-  }
-
   @include media-breakpoint-down(sm) {
-    padding: var(--spacer-4) 0 0 0;
+    padding: var(--edge-y) 0 0;
   }
 }
 
