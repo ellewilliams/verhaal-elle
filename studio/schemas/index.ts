@@ -9,17 +9,12 @@ import portraitsBlock from "./object/portraitsBlock"
 import singleLandscapeBlock from "./object/singleLandscapeBlock"
 import featureBlock from "./object/featureBlock"
 import people from "./object/people"
-import artist from "./object/artist"
 import article from "./object/article"
 import award from "./object/award"
-import oneImageVideoArtistBlock from "./object/oneImageVideoArtistBlock"
-import twoImageVideoArtistBlock from "./object/twoImageVideoArtistBlock"
-import threeImagesArtistBlock from "./object/threeImagesArtistBlock"
 // Documents.
 import siteSettings from "./document/siteSettings"
 import indexPage from "./document/homePage"
 import aboutPage from "./document/aboutPage"
-import artistPage from "./document/artistPage"
 import pressPage from "./document/pressPage"
 import project from "./document/project"
 
@@ -32,17 +27,12 @@ export const schemaTypes = [
   landscapeBlock,
   singleLandscapeBlock,
   people,
-  artist,
   article,
   award,
-  oneImageVideoArtistBlock,
-  twoImageVideoArtistBlock,
-  threeImagesArtistBlock,
   // Document.
   siteSettings,
   indexPage,
   aboutPage,
-  artistPage,
   pressPage,
   project,
 ] as unknown as SchemaTypeDefinition[]

@@ -2,12 +2,11 @@ import type {StructureResolver} from 'sanity/structure'
 import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
 import {IoDocumentsOutline, IoDocumentOutline, IoSettingsOutline, IoGridOutline} from 'react-icons/io5'
 
-export const singletonTypes = new Set(['siteSettings', 'indexPage', 'aboutPage', 'artistPage', 'pressPage'])
+export const singletonTypes = new Set(['siteSettings', 'indexPage', 'aboutPage', 'pressPage'])
 
 const pages = [
   {id: 'indexPage', title: 'Home', docTitle: 'Home Page'},
   {id: 'aboutPage', title: 'About', docTitle: 'About Page'},
-  {id: 'artistPage', title: 'Artist', docTitle: 'Artist Page'},
   {id: 'pressPage', title: 'Press', docTitle: 'Press Page'},
 ]
 

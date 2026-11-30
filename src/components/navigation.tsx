@@ -48,16 +48,6 @@ export const Navigation = () => {
                   <button
                     onClick={() => {
                       toggleNavigation()
-                      navigate("/artists")
-                    }}
-                  >
-                    Artists
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => {
-                      toggleNavigation()
                       navigate("/featured")
                     }}
                   >

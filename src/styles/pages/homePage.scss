@@ -1,6 +1,10 @@
 .container-scope-home {
   position: relative;
   padding: 0;
+
+  &.menu--framed {
+    background-color: transparent;
+  }
 }
 
 .page-home {
@@ -14,9 +18,6 @@
 
   .menu-btn {
     color: $cream;
-    &:hover {
-      color: rgba($cream, 0.7);
-    }
   }
 
   // Tagline.

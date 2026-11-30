@@ -57,13 +57,8 @@ nav.menu {
     padding: 0;
     font-family: inherit;
     background: none;
-    transition: color 0.3s var(--ease);
     @extend %paragraph-base;
     margin-bottom: var(--spacer-5);
-
-    &:hover {
-      color: rgba($secondary, 0.7);
-    }
   }
 
   .email,
@@ -79,10 +74,9 @@ nav.menu {
     a {
       color: var(--color-secondary);
       text-decoration: none;
-      transition: color 0.3s var(--ease);
 
       &:hover {
-        color: rgba($secondary, 0.7);
+        color: var(--color-secondary);
       }
     }
   }
@@ -136,10 +130,9 @@ nav.menu {
     a {
       color: var(--color-secondary);
       text-decoration: none;
-      transition: color 0.3s var(--ease);
 
       &:hover {
-        color: rgba($secondary, 0.7);
+        color: var(--color-secondary);
       }
     }
   }
@@ -179,7 +172,6 @@ nav.menu {
     position: relative;
     overflow: hidden;
     color: $secondary;
-    transition: color 0.3s ease-in-out;
     @include fluid-font-size(2.5rem, 3.75rem);
     line-height: 110%;
     letter-spacing: rfs-value(1px);
@@ -194,7 +186,7 @@ nav.menu {
     padding: 0;
 
     &:hover {
-      color: rgba($secondary, 0.7);
+      color: $secondary;
     }
   }
 }
