@@ -13,7 +13,7 @@ export default {
       name: "carouselBlocks",
       title: "Carousel Blocks",
       type: "array",
-      of: [{ type: "landscapeBlock" }, { type: "portraitBlock" }],
+      of: [{ type: "landscapeBlock" }],
     },
     {
       name: "carouselSpeed",

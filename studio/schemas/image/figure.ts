@@ -10,8 +10,6 @@ export default {
       name: "alt",
       type: "string",
       title: "Alternative text",
-      validation: (Rule: { error: (arg0: string) => { (): any; new(): any; required: { (): any; new(): any } } }) =>
-        Rule.error("You have to fill out the alternative text.").required(),
       description: "Important for SEO and accessiblity.",
       options: {
         isHighlighted: true,

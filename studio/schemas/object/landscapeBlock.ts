@@ -4,38 +4,21 @@ export default {
   type: 'object',
   fields: [
     {
-      name: 'imageLeft',
+      name: 'image',
       type: 'figure',
-      title: 'Image Left',
-      description: "Large left aligned image (landscape)",
+      title: 'Image',
+      description: "Landscape image",
+      validation: (Rule: { required: () => void; }) => Rule.required(),
     },
-    {
-      name: 'imageRight',
-      type: 'figure',
-      title: 'Image Right',
-      description: "Small right aligned image (landscape)"
-    },
-    {
-      name: "reverseImages",
-      type: "boolean",
-      title: "Reverse Image/s",
-    }
   ],
-  initialValue: {
-    reverseImages: false,
-  },
   preview: {
     select: {
-      imageLeft: 'imageLeft',
-      imageRight: 'imageRight',
+      media: 'image',
+      alt: 'image.alt',
     },
-    prepare: (selection: { imageLeft: object | undefined, imageRight: object | undefined }) => {
-      const { imageLeft, imageRight } = selection
-      const media = imageLeft ? imageLeft : imageRight
-      return {
-        title: "Landscape Block",
-        media: media,
-      }
-    }
+    prepare: ({ media, alt }: { media?: object, alt?: string }) => ({
+      title: alt || "Landscape Block",
+      media,
+    }),
   },
 }

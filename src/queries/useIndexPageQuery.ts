@@ -11,7 +11,14 @@ interface QueryResult {
     }
     carouselSpeed: number
     carouselAutoPlay: boolean
-    carouselBlocks: any
+    carouselBlocks: {
+      _key: string
+      _type: "landscapeBlock"
+      image?: {
+        alt?: string
+        asset?: { gatsbyImageData: IGatsbyImageData }
+      }
+    }[]
   }
 }
 
@@ -31,7 +38,7 @@ export const useIndexPageQuery = (): QueryResult => {
           ... on SanityLandscapeBlock {
             _key
             _type
-            imageLeft {
+            image {
               alt
               asset {
                 gatsbyImageData(
@@ -41,48 +48,6 @@ export const useIndexPageQuery = (): QueryResult => {
                 )
               }
             }
-            imageRight {
-              alt
-              asset {
-                gatsbyImageData(
-                  placeholder: NONE
-                  formats: [AUTO, WEBP]
-                  width: 1000
-                )
-              }
-            }
-            reverseImages
-          }
-          ... on SanityPortraitBlock {
-            _key
-            _type
-            imageLeft {
-              alt
-              asset {
-                gatsbyImageData(
-                  placeholder: NONE
-                  formats: [AUTO, WEBP]
-                  width: 1400
-                )
-              }
-            }
-            reverseImages
-            imageRight {
-              alt
-              asset {
-                gatsbyImageData(
-                  placeholder: NONE
-                  formats: [AUTO, WEBP]
-                  width: 1000
-                )
-              }
-            }
-						videoRight {
-							asset {
-								url
-								mimeType
-							}
-						}
           }
         }
       }
