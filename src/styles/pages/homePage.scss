@@ -52,8 +52,8 @@
   }
 }
 
-// Home images: full width, stacked with no gaps. Screen height up to a cap on
-// tablet/desktop (same approach as the NRCG hero), square on mobile. Cropped to fill.
+// Home images: full width, stacked with no gaps. Screen height on tablet/desktop,
+// but never taller than 4:3 (height = 3/4 of the width). Square on mobile. Cropped to fill.
 .home-image {
   display: block;
   width: 100%;
@@ -61,7 +61,7 @@
 
   @include media-breakpoint-up(md) {
     aspect-ratio: auto;
-    height: min(100dvh, 850px);
+    height: min(100dvh, 75vw);
   }
 
   // Drop gatsby-image's ratio spacer so the box size above wins.
