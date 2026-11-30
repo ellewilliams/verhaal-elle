@@ -4,12 +4,24 @@
   padding: 0;
   margin-top: 0;
 
+  // Edge insets for the header (logo/menu) and the tagline. These reproduce where the
+  // header sits on every other page (from .content-wrapper padding + header margin),
+  // so the tagline's gap from the bottom always matches the logo's gap from the top.
+  --home-edge-x: var(--spacer-4);
+  --home-edge-y: calc(var(--spacer-4) - 5px);
+  @include media-breakpoint-up(sm) {
+    --home-edge-x: var(--spacer-6);
+    --home-edge-y: calc(var(--spacer-6) - 5px);
+  }
+  @include media-breakpoint-up(xl) {
+    --home-edge-x: var(--spacer-7);
+    --home-edge-y: var(--spacer-6);
+  }
+
   header {
-    top: calc(var(--spacer-6) - 5px);
-    left: var(--spacer-6);
-    @include media-breakpoint-up(xl) {
-      top: var(--spacer-5);
-    }
+    top: var(--home-edge-y);
+    left: var(--home-edge-x);
+    margin: 0;
   }
 
   .header-container {
@@ -32,9 +44,9 @@
   .display-heading {
     position: fixed;
     z-index: 3;
-    left: var(--spacer-6);
-    bottom: var(--spacer-6);
-    width: min(500px, 60vw);
+    left: var(--home-edge-x);
+    bottom: var(--home-edge-y);
+    width: min(500px, 70vw);
 
     svg {
       display: block;
