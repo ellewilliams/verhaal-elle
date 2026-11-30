@@ -1,13 +1,9 @@
 .container-scope-home {
   position: relative;
   padding: 0;
+}
 
-  header {
-    top: var(--edge-y);
-    left: var(--edge-x);
-    margin: 0;
-  }
-
+.page-home {
   .header-container {
     margin: 0;
   }
@@ -30,11 +26,13 @@
     left: var(--edge-x);
     bottom: var(--edge-y);
     width: 45vw;
+    transition: transform var(--navigation-transition-speed) var(--ease);
+    animation: main-fade-in 1.3s cubic-bezier(0.87, 0, 0.13, 1) backwards;
 
-		@include media-breakpoint-down(lg) {
+    @include media-breakpoint-down(lg) {
       width: 60vw;
     }
-		
+
     @include media-breakpoint-down(sm) {
       width: 75vw;
     }
@@ -52,6 +50,10 @@
     svg [stroke]:not([stroke="none"]) {
       stroke: $cream;
     }
+  }
+
+  &.page--menu-open .display-heading {
+    transform: translate3d(var(--menu-shift-x), var(--menu-shift-y), 0);
   }
 }
 

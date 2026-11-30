@@ -6,8 +6,16 @@ import { useIndexPageQuery } from "../queries/useIndexPageQuery"
 import Lenis from "lenis"
 import "lenis/dist/lenis.css"
 
-// Responsive sizes.
-const coverSizes = (image: IGatsbyImageData): IGatsbyImageData => {
+// Responsive images.
+const MAX_IMAGE_WIDTH = 2560
+
+const capSrcSet = (srcSet: string) =>
+  srcSet
+    .split(/,(?=\s*https?:\/\/)/)
+    .filter((candidate) => parseInt(candidate.trim().split(/\s+/)[1] ?? "0", 10) <= MAX_IMAGE_WIDTH)
+    .join(",")
+
+const responsiveImage = (image: IGatsbyImageData): IGatsbyImageData => {
   const ratio = image.width / image.height
   const sizes = [`(max-width: 767px) ${Math.round(Math.max(1, ratio) * 100)}vw`]
   if (ratio > 4 / 3) {
@@ -21,8 +29,12 @@ const coverSizes = (image: IGatsbyImageData): IGatsbyImageData => {
     ...image,
     images: {
       ...image.images,
-      fallback: image.images.fallback && { ...image.images.fallback, sizes: value },
-      sources: image.images.sources?.map((source) => ({ ...source, sizes: value })),
+      fallback: image.images.fallback && {
+        ...image.images.fallback,
+        srcSet: image.images.fallback.srcSet && capSrcSet(image.images.fallback.srcSet),
+        sizes: value,
+      },
+      sources: image.images.sources?.map((source) => ({ ...source, srcSet: capSrcSet(source.srcSet), sizes: value })),
     },
   }
 }
@@ -68,26 +80,27 @@ const IndexPage = () => {
 
   useSmoothLoopingScroll(blocks.length)
 
+  const tagline = displayHeading.asset.svgMarkup ? (
+    <div
+      className="display-heading"
+      role="img"
+      aria-label={displayHeading.alt}
+      dangerouslySetInnerHTML={{ __html: displayHeading.asset.svgMarkup }}
+    />
+  ) : (
+    <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
+  )
+
   return (
-    <Layout className="home">
+    <Layout className="home" overlay={tagline}>
       <SEO title="Verhaal: Stories, Formed." noTemplate />
-      {displayHeading.asset.svgMarkup ? (
-        <div
-          className="display-heading"
-          role="img"
-          aria-label={displayHeading.alt}
-          dangerouslySetInnerHTML={{ __html: displayHeading.asset.svgMarkup }}
-        />
-      ) : (
-        <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
-      )}
       {[0, 1].map((copy) =>
         blocks.map((block, index) => (
           <GatsbyImage
             key={`${block._key}-${copy}`}
             className="home-image"
             aria-hidden={copy === 1 ? true : undefined}
-            image={coverSizes(block.image!.asset!.gatsbyImageData)}
+            image={responsiveImage(block.image!.asset!.gatsbyImageData)}
             alt={copy === 1 ? "" : block.image?.alt || ""}
             objectFit="cover"
             loading="eager"

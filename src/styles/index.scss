@@ -7,8 +7,9 @@
 // Override Bootstrap Variables.
 // Colors.
 $primary: #edeae0;
-$secondary: #322e2f;
+$secondary: #231F20;
 $cream: #ecdfc3;
+$orange: #ba6026;
 $body-bg: $primary;
 $body-color: $secondary;
 $link-color: $secondary;
@@ -68,14 +69,23 @@ $headings-font-family: "Gibson";
 	--spacer-12: calc(1rem * 9);
   --edge-x: var(--spacer-4);
   --edge-y: 20px;
+  --menu-shift-x: -90vw;
+  --menu-shift-y: var(--spacer-5);
 
   @include media-breakpoint-up(sm) {
     --edge-x: var(--spacer-6);
     --edge-y: 40px;
+    --menu-shift-x: -80vw;
+  }
+
+  @include media-breakpoint-up(md) {
+    --menu-shift-x: calc(-41.6666666667vw + 20px);
+    --menu-shift-y: var(--spacer-6);
   }
 
   @include media-breakpoint-up(xl) {
     --edge-x: 60px;
+    --menu-shift-x: -490px;
   }
 }
 

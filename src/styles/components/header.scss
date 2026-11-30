@@ -2,16 +2,18 @@
 header {
   position: fixed;
   z-index: 10;
+  top: var(--edge-y);
+  left: var(--edge-x);
   width: calc(100% - 2 * var(--edge-x));
-  margin: 0 var(--edge-x);
+  transition: transform var(--navigation-transition-speed) var(--ease);
 
   .container-fluid {
     padding-left: 0px;
     padding-right: 0px;
   }
 
-  @include media-breakpoint-up(sm) {
-    margin: 0;
+  .page--menu-open & {
+    transform: translate3d(var(--menu-shift-x), var(--menu-shift-y), 0);
   }
 }
 

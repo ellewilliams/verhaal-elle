@@ -1,11 +1,10 @@
-import React, { useContext, useEffect } from "react"
+import React, { useContext } from "react"
 import ThemeContext from "../context/ThemeContext"
 import { navigate } from "gatsby"
 import { useSiteSettingsQuery } from "../queries/useSiteSettingsQuery"
-import mapboxgl from "!mapbox-gl"
 import { useKeyPress } from "../hooks/useKeyPress"
-import instaGram from "../images/insta-icon.svg"
-import faceBook from "../images/facebook-icon.svg"
+import InstagramIcon from "../images/insta-icon.inline.svg"
+import FacebookIcon from "../images/facebook-icon.inline.svg"
 
 export const Navigation = () => {
   const { toggleNavigation, navigationOpen } = useContext(ThemeContext)
@@ -14,17 +13,6 @@ export const Navigation = () => {
   const escapePress: boolean = useKeyPress("Escape")
 
   escapePress && toggleNavigation()
-
-  // useEffect(() => {
-  //   mapboxgl.accessToken = "pk.eyJ1IjoidmVyaGFhbCIsImEiOiJja3I0Zmd2OXMwNXZnMnBxbGJvejA2bm03In0.7-dyN5uIhFGQEp-c_z9w_Q"
-  //   const map = new mapboxgl.Map({
-  //     container: "map-navigation", // container id
-  //     style: "mapbox://styles/verhaal/ckr4fk39d0eld17r9r7d70suv", // style URL
-  //     center: [80, 9], // starting position [lng, lat]
-  //     zoom: 0.3, // starting zoom
-  //     pitch: 0,
-  //   })
-  // }, [])
 
   return (
     <nav className={`menu ${navigationOpen ? "" : "menu--closed"}`}>
@@ -110,10 +98,10 @@ export const Navigation = () => {
           <div className="row justify-content-md-end">
             <div className="col-9 col-md-4">
               <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Facebook">
-                <img src={faceBook} alt="Facebook" className="socials" height={19} />
+                <FacebookIcon className="socials" aria-hidden="true" />
               </a>
               <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Instagram">
-                <img src={instaGram} alt="Instagram" className="socials" height={19} />
+                <InstagramIcon className="socials" aria-hidden="true" />
               </a>
             </div>
           </div>

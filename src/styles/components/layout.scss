@@ -1,6 +1,14 @@
 .main {
-  opacity: 0;
-  visibility: hidden;
+  animation: main-fade-in 1.3s cubic-bezier(0.87, 0, 0.13, 1) both;
+}
+
+@keyframes main-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .container-fluid {
@@ -17,20 +25,11 @@
   transition: transform var(--navigation-transition-speed) var(--ease);
 
   &.menu--open {
-    transform: translate3d(-90%, var(--spacer-5), 0);
-    overflow:scroll;
-
-    @include media-breakpoint-up(sm) {
-      transform: translate3d(-80%, var(--spacer-5), 0);
-    }
-
-    @include media-breakpoint-up(md) {
-      transform: translate3d(calc(-41.6666666667% + 20px), var(--spacer-6), 0);
-    }
-
-    @include media-breakpoint-up(xl) {
-      transform: translate3d(-490px, var(--spacer-6), 0);
-    }
+    transform: translate3d(var(--menu-shift-x), var(--menu-shift-y), 0);
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   @include media-breakpoint-down(sm) {
