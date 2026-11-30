@@ -1,13 +1,4 @@
-/**
- * One-off: the home page carousel now only takes single-image landscape blocks.
- * - landscapeBlock: imageLeft (falling back to imageRight) becomes `image`
- * - portraitBlock: removed from the carousel
- * - carouselSpeed / carouselAutoPlay: removed (no carousel any more)
- *
- *   npx sanity exec scripts/migrateCarouselBlocks.ts --with-user-token
- *
- * Runs against the dataset in sanity.cli.ts (staging by default).
- */
+// Migrate carousel blocks.
 import {getCliClient} from 'sanity/cli'
 
 const client = getCliClient({apiVersion: '2025-01-01'})

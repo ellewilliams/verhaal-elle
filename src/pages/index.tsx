@@ -6,11 +6,7 @@ import { useIndexPageQuery } from "../queries/useIndexPageQuery"
 import Lenis from "lenis"
 import "lenis/dist/lenis.css"
 
-// Smooth mouse-wheel scrolling (Lenis) plus an endless loop of the image stack.
-// - Wheel input is eased; touch/trackpad stay native. Lenis turns smoothing off for
-//   people with "reduce motion" enabled.
-// - The images are rendered twice. Once you scroll into the second copy, the position
-//   (Lenis's and the browser's) jumps back by one copy's height, which looks seamless.
+// Smooth scroll loop.
 const useSmoothLoopingScroll = (count: number) => {
   React.useEffect(() => {
     if (count === 0) return

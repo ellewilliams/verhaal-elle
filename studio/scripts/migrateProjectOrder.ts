@@ -1,13 +1,4 @@
-/**
- * One-off: copy the old numeric `order` (v2 order-documents plugin) into `orderRank`
- * (used by @sanity/orderable-document-list and the Gatsby projects query).
- *
- *   npx sanity exec scripts/migrateProjectOrder.ts --with-user-token
- *
- * Runs against the dataset in sanity.cli.ts (staging by default). To run it on
- * production when this branch goes live:
- *   SANITY_STUDIO_DATASET=production npx sanity exec scripts/migrateProjectOrder.ts --with-user-token
- */
+// Migrate project order.
 import {getCliClient} from 'sanity/cli'
 import {LexoRank} from 'lexorank'
 
@@ -21,7 +12,6 @@ const projects = await client.fetch<Project[]>(
   {perspective: 'raw'},
 )
 
-// Drafts share their published document's position.
 const byBaseId = new Map<string, Project[]>()
 for (const p of projects) {
   const baseId = p._id.replace(/^drafts\./, '')

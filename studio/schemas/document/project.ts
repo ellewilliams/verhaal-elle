@@ -56,8 +56,6 @@ export default {
       },
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
-    // Legacy numeric order from the v2 order-documents plugin. Kept so old data stays valid;
-    // ordering is now driven by orderRank (drag and drop in the Projects list).
     {
       name: "order",
       title: "Order",

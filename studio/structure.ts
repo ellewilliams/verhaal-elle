@@ -20,7 +20,6 @@ export const structure: StructureResolver = (S, context) =>
         .icon(IoSettingsOutline)
         .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
       S.divider(),
-      // Drag-and-drop ordering (replaces the v2 order-documents plugin).
       orderableDocumentListDeskItem({type: 'project', title: 'Projects', icon: IoGridOutline, S, context}),
       ...S.documentTypeListItems().filter(
         (listItem) => !singletonTypes.has(listItem.getId() ?? '') && listItem.getId() !== 'project',

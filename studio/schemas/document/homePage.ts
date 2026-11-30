@@ -10,7 +10,6 @@ export default {
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
     {
-      // Field name kept from the old carousel so existing content still matches.
       name: "carouselBlocks",
       title: "Images",
       description: "Full-width images, stacked down the page in this order",

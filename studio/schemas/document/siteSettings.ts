@@ -1,4 +1,3 @@
-// Defaults mirrored from /website.js (the Studio can't import that CommonJS file).
 const siteMeta = {
   title: "Verhaal",
   description: "Verhaal is an architecture and interior studio founded in 2016 by Neydine Bak and Dewald Struwig in Sydney, Australia.",

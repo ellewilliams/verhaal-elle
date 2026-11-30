@@ -102,7 +102,6 @@ module.exports = {
       resolve: "gatsby-source-sanity",
       options: {
         projectId: process.env.SANITY_PROJECT_ID,
-        // Vercel builds of the `staging` branch (client reskin preview) read the staging dataset.
         dataset: process.env.VERCEL_GIT_COMMIT_REF === "staging" ? "staging" : process.env.SANITY_DATASET,
         // a token with read permissions is required
         // if you have a private dataset

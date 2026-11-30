@@ -23,7 +23,6 @@ import artistPage from "./document/artistPage"
 import pressPage from "./document/pressPage"
 import project from "./document/project"
 
-// The v2-era schema files are plain object literals, so they are cast rather than wrapped in defineType().
 export const schemaTypes = [
   // Image.
   figure,

@@ -31,11 +31,9 @@ export default defineConfig({
   plugins: [structureTool({structure}), visionTool()],
   schema: {
     types: schemaTypes,
-    // Singletons can't be created from the "New document" menu.
     templates: (templates) => templates.filter(({schemaType}) => !singletonTypes.has(schemaType)),
   },
   document: {
-    // Singletons can't be duplicated or deleted.
     actions: (actions, {schemaType}) =>
       singletonTypes.has(schemaType)
         ? actions.filter(({action}) => action && ['publish', 'discardChanges', 'restore'].includes(action))
