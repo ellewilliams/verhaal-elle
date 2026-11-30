@@ -1,10 +1,31 @@
 import * as React from "react"
 import Layout from "../components/layout"
 import SEO from "../components/seo"
-import { GatsbyImage } from "gatsby-plugin-image"
+import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 import { useIndexPageQuery } from "../queries/useIndexPageQuery"
 import Lenis from "lenis"
 import "lenis/dist/lenis.css"
+
+// Responsive sizes.
+const coverSizes = (image: IGatsbyImageData): IGatsbyImageData => {
+  const ratio = image.width / image.height
+  const sizes = [`(max-width: 767px) ${Math.round(Math.max(1, ratio) * 100)}vw`]
+  if (ratio > 4 / 3) {
+    sizes.push(`(max-aspect-ratio: 4/3) ${Math.round(ratio * 75)}vw`)
+    sizes.push(`(max-aspect-ratio: ${Math.round(ratio * 1000)}/1000) ${Math.round(ratio * 100)}vh`)
+  }
+  sizes.push("100vw")
+  const value = sizes.join(", ")
+
+  return {
+    ...image,
+    images: {
+      ...image.images,
+      fallback: image.images.fallback && { ...image.images.fallback, sizes: value },
+      sources: image.images.sources?.map((source) => ({ ...source, sizes: value })),
+    },
+  }
+}
 
 // Smooth scroll loop.
 const useSmoothLoopingScroll = (count: number) => {
@@ -61,15 +82,16 @@ const IndexPage = () => {
         <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
       )}
       {[0, 1].map((copy) =>
-        blocks.map((block) => (
+        blocks.map((block, index) => (
           <GatsbyImage
             key={`${block._key}-${copy}`}
             className="home-image"
             aria-hidden={copy === 1 ? true : undefined}
-            image={block.image!.asset!.gatsbyImageData}
+            image={coverSizes(block.image!.asset!.gatsbyImageData)}
             alt={copy === 1 ? "" : block.image?.alt || ""}
             objectFit="cover"
             loading="eager"
+            {...{ fetchpriority: copy === 0 && index === 0 ? "high" : "auto" }}
           />
         ))
       )}
