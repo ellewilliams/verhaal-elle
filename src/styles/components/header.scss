@@ -36,7 +36,6 @@ header {
   font-family: inherit;
   background: none;
   transition: color 0.3s ease-in-out;
-  -webkit-transition: color 0.3s ease-in-out;
   @extend %paragraph-base;
 
   &:hover {

@@ -29,7 +29,15 @@
     z-index: 3;
     left: var(--edge-x);
     bottom: var(--edge-y);
-    width: 50vw;
+    width: 45vw;
+
+		@include media-breakpoint-down(lg) {
+      width: 60vw;
+    }
+		
+    @include media-breakpoint-down(sm) {
+      width: 75vw;
+    }
 
     svg {
       display: block;

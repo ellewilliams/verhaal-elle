@@ -44,8 +44,8 @@ $headings-font-family: "Gibson";
 
 // Global.
 :root {
-  --color-primary: #edeae0;
-  --color-secondary: #322e2f;
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
   --color-body-bg: var(--color-primary);
   --color-body: var(--color-secondary);
   --color-link: var(--color-secondary);
@@ -129,7 +129,6 @@ img {
 @import "./components/layout";
 @import "./components/header";
 @import "./components/navigation";
-@import "./components/footer";
 @import "./components/portraitsBlock";
 @import "./components/singleLandscapeBlock";
 @import "./components/featureBlock";

@@ -14,8 +14,6 @@
   p {
     color: var(--color-secondary);
     @include fluid-font-size(1.1rem, 1.28rem);
-    font-family: $font-family-serif, "Times New Roman", Times, serif;
-    -webkit-font-smoothing: antialiased;
   }
 
   a {
