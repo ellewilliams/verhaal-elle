@@ -7,6 +7,7 @@ interface QueryResult {
       alt: string
       asset: {
         url: string
+        svgMarkup?: string | null
       }
     }
     carouselBlocks: {
@@ -28,6 +29,7 @@ export const useIndexPageQuery = (): QueryResult => {
           alt
           asset {
             url
+            svgMarkup
           }
         }
         carouselBlocks {

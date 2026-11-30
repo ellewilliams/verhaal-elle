@@ -12,7 +12,16 @@ const IndexPage = () => {
   return (
     <Layout className="home">
       <SEO title="Verhaal: Stories, Formed." noTemplate />
-      <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
+      {displayHeading.asset.svgMarkup ? (
+        <div
+          className="display-heading"
+          role="img"
+          aria-label={displayHeading.alt}
+          dangerouslySetInnerHTML={{ __html: displayHeading.asset.svgMarkup }}
+        />
+      ) : (
+        <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
+      )}
       {carouselBlocks.map((block) => {
         const image = block.image?.asset?.gatsbyImageData
         if (!image) return null

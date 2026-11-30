@@ -1,17 +1,34 @@
 .container-scope-home {
   position: relative;
+  // Images run edge to edge from the very top; text elements keep their own inset.
+  padding: 0;
+  margin-top: 0;
 
-  .container-fluid {
-    @include media-breakpoint-up(md) {
-      margin-left: -1.5rem;
-      margin-right: -1.5rem;
+  header {
+    top: calc(var(--spacer-6) - 5px);
+    left: var(--spacer-6);
+    @include media-breakpoint-up(xl) {
+      top: var(--spacer-5);
     }
-  } 
+  }
+
   .header-container {
     margin: 0;
   }
 
+  .logo-homepage-link svg path {
+    fill: $cream;
+  }
+
+  .menu-btn {
+    color: $cream;
+    &:hover {
+      color: rgba($cream, 0.7);
+    }
+  }
+
   // "Stories, Formed." pinned to the bottom-left of the first screen, over the images.
+  // The SVG is inlined at build time so it can take the cream colour.
   .display-heading {
     position: absolute;
     z-index: 3;
@@ -19,14 +36,25 @@
     top: calc(100svh - var(--spacer-6));
     transform: translateY(-100%);
     width: min(500px, 60vw);
-    mix-blend-mode: luminosity;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    svg [fill]:not([fill="none"]) {
+      fill: $cream;
+    }
+
+    svg [stroke]:not([stroke="none"]) {
+      stroke: $cream;
+    }
   }
 }
 
-// Home images: whole image (never cropped), edge to edge, stacked with no gaps.
-// The negative margin only cancels the page's side padding so images reach the screen edges.
+// Home images: whole image (never cropped), full width, stacked with no gaps.
 .home-image {
   display: block;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
 }

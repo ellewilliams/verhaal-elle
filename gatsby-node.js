@@ -98,3 +98,29 @@ exports.createPages = async ({ graphql, actions }) => {
     })
   })
 }
+
+// Inline SVG markup for Sanity image assets, fetched at build time, so SVGs (e.g. the
+// home page display heading) can be recoloured with CSS. Fetching server-side avoids
+// the Sanity CDN's CORS check that blocks CSS masks / client-side fetches.
+const svgCache = new Map()
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    SanityImageAsset: {
+      svgMarkup: {
+        type: "String",
+        resolve: async (source) => {
+          if (source.extension !== "svg" || !source.url) return null
+          if (!svgCache.has(source.url)) {
+            svgCache.set(
+              source.url,
+              fetch(source.url)
+                .then((res) => (res.ok ? res.text() : null))
+                .catch(() => null)
+            )
+          }
+          return svgCache.get(source.url)
+        },
+      },
+    },
+  })
+}
