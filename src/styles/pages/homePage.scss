@@ -11,28 +11,15 @@
     margin: 0;
   }
 
-  .container-display-heading {
-    position: relative;
-    width: 100%;
-    height: calc(100vh - var(--spacer-6));
-    padding-bottom: 10px;
-    .row {
-      height: 100%;
-    }
-
-    img {
-      mix-blend-mode: luminosity;
-      z-index: 3;
-      position: relative;
-      width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
-      display: block;
-    }
-
-    @include media-breakpoint-down(sm) {
-      height: calc(100vh - var(--header-mobile-offset));
-    }
+  // "Stories, Formed." pinned to the bottom-left of the first screen, over the images.
+  .display-heading {
+    position: absolute;
+    z-index: 3;
+    left: var(--spacer-6);
+    top: calc(100svh - var(--spacer-6));
+    transform: translateY(-100%);
+    width: min(500px, 60vw);
+    mix-blend-mode: luminosity;
   }
 }
 

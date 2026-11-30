@@ -12,13 +12,7 @@ const IndexPage = () => {
   return (
     <Layout className="home">
       <SEO title="Verhaal: Stories, Formed." noTemplate />
-      <div className="container-fluid container-display-heading">
-        <div className="row justify-content-center align-items-center">
-          <div className="col-lg-6 col-md-7 col-sm-10 col-10">
-            <img src={displayHeading.asset.url} alt={displayHeading.alt} />
-          </div>
-        </div>
-      </div>
+      <img className="display-heading" src={displayHeading.asset.url} alt={displayHeading.alt} />
       {carouselBlocks.map((block) => {
         const image = block.image?.asset?.gatsbyImageData
         if (!image) return null
