@@ -27,14 +27,13 @@
     }
   }
 
-  // "Stories, Formed." pinned to the bottom-left of the first screen, over the images.
+  // "Stories, Formed." fixed to the bottom-left of the screen, over the images.
   // The SVG is inlined at build time so it can take the cream colour.
   .display-heading {
-    position: absolute;
+    position: fixed;
     z-index: 3;
     left: var(--spacer-6);
-    top: calc(100svh - var(--spacer-6));
-    transform: translateY(-100%);
+    bottom: var(--spacer-6);
     width: min(500px, 60vw);
 
     svg {
@@ -53,8 +52,20 @@
   }
 }
 
-// Home images: whole image (never cropped), full width, stacked with no gaps.
+// Home images: full width, stacked with no gaps. Screen height up to a cap on
+// tablet/desktop (same approach as the NRCG hero), square on mobile. Cropped to fill.
 .home-image {
   display: block;
   width: 100%;
+  aspect-ratio: 1 / 1;
+
+  @include media-breakpoint-up(md) {
+    aspect-ratio: auto;
+    height: min(100dvh, 850px);
+  }
+
+  // Drop gatsby-image's ratio spacer so the box size above wins.
+  > div[aria-hidden="true"] {
+    display: none;
+  }
 }

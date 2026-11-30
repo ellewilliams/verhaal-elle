@@ -32,6 +32,7 @@ const IndexPage = () => {
             className="home-image"
             image={image}
             alt={block.image?.alt || ""}
+            objectFit="cover"
             loading="eager"
           />
         )
