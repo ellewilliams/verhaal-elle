@@ -26,6 +26,9 @@
 
   &.menu--open {
     transform: translate3d(var(--menu-shift-x), var(--menu-shift-y), 0);
+  }
+
+  &.menu--framed {
     height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;

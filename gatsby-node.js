@@ -1,25 +1,5 @@
 const path = require('path')
 
-// Mapbox
-exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
-  if (stage === "build-html") {
-    actions.setWebpackConfig({
-      module: {
-        rules: [
-          {
-            test: /@mapbox/,
-            use: loaders.null(),
-          },
-          {
-            test: /mapbox-gl/,
-            use: loaders.null(),
-          },
-        ],
-      },
-    })
-  }
-}
-
 // Locomotive
 exports.onCreateWebpackConfig = ({ stage, loaders, actions }) => {
   if (stage === "build-html" || stage === "develop-html") {

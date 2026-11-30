@@ -13,11 +13,6 @@ declare module "locomotive-scroll" {
   export default content;
 }
 
-declare module "!mapbox-gl" {
-  const content: any;
-  export default content;
-}
-
 declare module "react-use-dimensions" {
   const content: any;
   export default content;

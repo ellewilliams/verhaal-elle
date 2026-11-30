@@ -1,4 +1,4 @@
-import React, { ReactNode, useContext, useEffect, useLayoutEffect, useRef } from "react"
+import React, { ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react"
 import ThemeContext from "../context/ThemeContext"
 import { Header } from "../components/header"
 import { Navigation } from "../components/navigation"
@@ -14,13 +14,16 @@ interface LayoutProps {
 // Menu scroll handoff.
 const useMenuScrollHandoff = (open: boolean) => {
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const [closing, setClosing] = useState(false)
+  const framed = open || closing
+  const wasFramed = useRef(false)
   const wasOpen = useRef(false)
   const innerScroll = useRef(0)
   const windowScroll = useRef(0)
 
   useEffect(() => {
     const onWindowScroll = () => {
-      if (!wasOpen.current) windowScroll.current = window.scrollY
+      if (!wasFramed.current) windowScroll.current = window.scrollY
     }
     onWindowScroll()
     window.addEventListener("scroll", onWindowScroll, { passive: true })
@@ -28,11 +31,32 @@ const useMenuScrollHandoff = (open: boolean) => {
   }, [])
 
   useLayoutEffect(() => {
-    const wrapper = wrapperRef.current
-    if (!wrapper || open === wasOpen.current) return
+    if (open === wasOpen.current) return
     wasOpen.current = open
+    if (!open) setClosing(true)
+  }, [open])
 
-    if (open) {
+  useEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!closing || !wrapper) return
+    const finish = () => setClosing(false)
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === wrapper && event.propertyName === "transform") finish()
+    }
+    const fallback = window.setTimeout(finish, 1000)
+    wrapper.addEventListener("transitionend", onTransitionEnd)
+    return () => {
+      window.clearTimeout(fallback)
+      wrapper.removeEventListener("transitionend", onTransitionEnd)
+    }
+  }, [closing])
+
+  useLayoutEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!wrapper || framed === wasFramed.current) return
+    wasFramed.current = framed
+
+    if (framed) {
       innerScroll.current = windowScroll.current
       wrapper.scrollTop = innerScroll.current
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
@@ -40,19 +64,19 @@ const useMenuScrollHandoff = (open: boolean) => {
       windowScroll.current = innerScroll.current
       window.scrollTo({ top: innerScroll.current, behavior: "instant" as ScrollBehavior })
     }
-  }, [open])
+  }, [framed])
 
   const onScroll = (event: React.UIEvent<HTMLDivElement>) => {
-    if (open) innerScroll.current = event.currentTarget.scrollTop
+    if (wasFramed.current) innerScroll.current = event.currentTarget.scrollTop
   }
 
-  return { wrapperRef, onScroll }
+  return { wrapperRef, onScroll, framed }
 }
 
 export default function Layout(props: LayoutProps) {
   const { children, className, overlay } = props
   const { navigationOpen } = useContext(ThemeContext)
-  const { wrapperRef, onScroll } = useMenuScrollHandoff(navigationOpen)
+  const { wrapperRef, onScroll, framed } = useMenuScrollHandoff(navigationOpen)
 
   return (
     <div className={`page-${className} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>
@@ -61,8 +85,8 @@ export default function Layout(props: LayoutProps) {
       <div
         ref={wrapperRef}
         onScroll={onScroll}
-        className={`container-scope-${className} content-wrapper ${navigationOpen ? "menu--open" : ""}`}
-        data-lenis-prevent={navigationOpen ? "" : undefined}
+        className={`container-scope-${className} content-wrapper ${navigationOpen ? "menu--open" : ""} ${framed ? "menu--framed" : ""}`}
+        data-lenis-prevent={framed ? "" : undefined}
       >
         <main id="main" className="main">{children}</main>
       </div>

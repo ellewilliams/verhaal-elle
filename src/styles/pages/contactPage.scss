@@ -59,17 +59,6 @@
 		margin-bottom: var(--spacer-2);
   }
 
-  .map {
-		margin-top: var(--spacer-4);
-    margin-bottom: var(--spacer-6);
-  }
-
-  .mapboxgl-control-container {
-    display: none;
-    visibility: hidden;
-    opacity: 0;
-  }
-
   .subscribe {
     display: none;
   }

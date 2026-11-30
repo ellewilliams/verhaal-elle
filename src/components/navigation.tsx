@@ -91,7 +91,6 @@ export const Navigation = () => {
           </div>
           <div className="row justify-content-md-end">
             <div className="col-12 col-sm-12 col-md-4">
-              {/* <div id="map-navigation" className="map" style={{ height: 240 }} /> */}
               {/* <p className="address">{address}</p> */}
             </div>
           </div>
