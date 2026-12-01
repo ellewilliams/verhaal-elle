@@ -46,6 +46,10 @@
   @include media-breakpoint-up(md) {
     padding-top: max(173px, 12vw);
   }
+
+  @include media-breakpoint-up(lg) {
+    padding-bottom: calc(var(--edge-y) * 0.85);
+  }
 }
 
 .project-title {
