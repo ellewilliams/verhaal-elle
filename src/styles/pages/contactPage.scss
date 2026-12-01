@@ -78,12 +78,13 @@
 
   .socials {
     @extend %paragraph-base;
-    display: inline-block;
-    margin-bottom: var(--spacer-5);
+    display: block;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 
-    &:first-of-type {
-      margin-right: var(--spacer-3);
+    &:last-of-type {
+      margin-bottom: var(--spacer-5);
     }
   }
 }
