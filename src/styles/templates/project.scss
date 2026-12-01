@@ -40,7 +40,11 @@
 
 // Project hero.
 .project-hero {
-  padding: clamp(126px, 13.5vw, 198px) var(--edge-x) var(--edge-y);
+  padding: 126px var(--edge-x) var(--edge-y);
+
+  @include media-breakpoint-up(md) {
+    padding-top: clamp(112px, 12vw, 176px);
+  }
   text-align: center;
 }
 
