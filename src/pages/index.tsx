@@ -55,10 +55,15 @@ const useSmoothLoopingScroll = (count: number) => {
         first && second ? second.getBoundingClientRect().top - first.getBoundingClientRect().top : 0
     }
 
+    const animation = (lenis as unknown as { animate: { value: number; from: number; to: number } }).animate
+
     const unsubscribe = lenis.on("scroll", () => {
       if (loopHeight > 0 && lenis.animatedScroll >= loopHeight) {
         lenis.targetScroll -= loopHeight
         lenis.animatedScroll -= loopHeight
+        animation.value -= loopHeight
+        animation.from -= loopHeight
+        animation.to -= loopHeight
         window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" as ScrollBehavior })
       }
     })
