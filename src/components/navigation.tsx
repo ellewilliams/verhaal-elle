@@ -72,18 +72,13 @@ export const Navigation = () => {
                   {email}
                 </a>
               </p>
-              <p className="phone-number">
+              <p className="address">
                 {address}
               </p>
             </div>
           </div>
           <div className="row justify-content-md-end">
-            <div className="col-12 col-sm-12 col-md-4">
-              {/* <p className="address">{address}</p> */}
-            </div>
-          </div>
-          <div className="row justify-content-md-end">
-            <div className="col-9 col-md-4">
+            <div className="col-9 col-md-4 social-links">
               <a href={instagramUrl} target="_blank" rel="noreferrer" className="socials">
                 Instagram
               </a>

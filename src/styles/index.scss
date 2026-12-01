@@ -6,7 +6,7 @@
 
 // Override Bootstrap Variables.
 // Colors.
-$primary: #edeae0;
+$primary: #ECDFC3;
 $secondary: #231F20;
 $cream: #ecdfc3;
 $orange: #ba6026;
@@ -37,7 +37,7 @@ $spacers: (
 $font-size-sm: rfs-fluid-value(17px);
 $font-size-lg: rfs-fluid-value(19px);
 $font-family-serif: "Domaine Text";
-$headings-font-family: "Gibson";
+$headings-font-family: "Moulin";
 
 // Bootstrap Required.
 @import "../../node_modules/bootstrap/scss/bootstrap-reboot";

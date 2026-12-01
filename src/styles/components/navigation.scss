@@ -62,7 +62,6 @@ nav.menu {
   }
 
   .email,
-  .phone-number,
   .address,
   .subscribe-text,
   .locations {
@@ -85,14 +84,13 @@ nav.menu {
     margin-bottom: var(--spacer-4);
   }
 
-  .phone-number {
-    margin-bottom: var(--spacer-6);
+  .address {
+    margin-bottom: var(--spacer-4);
   }
 
-  .address {
-    margin-bottom: var(--spacer-6);
-    @extend %small-copy
-  }
+	.social-links {
+		margin-bottom: var(--spacer-4);
+	}
 
   .subscribe {
     display: none;
@@ -113,10 +111,11 @@ nav.menu {
 
   .socials {
     @extend %paragraph-base;
-    display: inline-block;
-    margin-bottom: var(--spacer-3);
+    display: block;
     color: $secondary;
     text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 2px;
 
     &:hover {
       color: $secondary;

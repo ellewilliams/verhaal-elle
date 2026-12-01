@@ -88,7 +88,7 @@
 
 .project-footer .project-footer-details {
   @extend %small-copy;
-  margin-top: var(--spacer-3);
+  margin-top: var(--spacer-2);
 
   @include media-breakpoint-up(md) {
     margin-top: var(--spacer-4);
@@ -97,7 +97,7 @@
 
 .project-footer .project-footer-label {
   @extend %small-copy;
-  margin-top: 21px;
+  margin-top: 17px;
 
   @include media-breakpoint-up(md) {
     margin-top: var(--spacer-5);

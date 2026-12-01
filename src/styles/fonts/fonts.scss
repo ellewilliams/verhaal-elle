@@ -18,17 +18,8 @@
 }
 
 @font-face {
-  font-family: "Gibson";
-  src: url("../fonts/Gibson/gibson-light-webfont.woff2") format("woff2"),
-    url("../fonts/Gibson/gibson-light-webfont.woff") format("woff");
+  font-family: "Moulin";
+  src: url("../fonts/Moulin/Moulin-Thin-Web.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
-}
-
-@font-face {
-  font-family: "Gibson";
-  src: url("../fonts/Gibson/gibson-light-italic-webfont.woff2") format("woff2"),
-    url("../fonts/Gibson/gibson-light-italic-webfont.woff") format("woff");
-  font-weight: 300;
-  font-style: italic;
 }
