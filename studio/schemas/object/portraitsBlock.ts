@@ -16,12 +16,6 @@ export default {
       title: 'Image Right (Portrait)',
       description: "Large right aligned image (portrait)",
     },
-    {
-      name: 'reverseImages',
-      type: 'boolean',
-      title: 'Reverse Image/s',
-      initialValue: false,
-    },
   ],
   preview: {
     select: {

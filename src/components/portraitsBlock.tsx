@@ -18,11 +18,10 @@ interface PortraitsBlockProps {
       gatsbyImageData: IGatsbyImageData
     }
   }
-  reverseImages: boolean
 }
 
 export const PortraitsBlock = (props: PortraitsBlockProps) => {
-  const { blockTitle, description, reverseImages, imageLeft, imageRight } = props
+  const { blockTitle, description, imageLeft, imageRight } = props
 
   return (
     <div className="container-fluid portraits-block">
@@ -34,11 +33,7 @@ export const PortraitsBlock = (props: PortraitsBlockProps) => {
           </div>
         </div>
       )}
-      <div
-        className={`row justify-content-center align-items-center ${
-          reverseImages ? "flex-row-reverse" : ""
-        }`}
-      >
+      <div className="row justify-content-center align-items-center">
         <div className="col-md-5">
           {imageLeft && (
             <GatsbyImage

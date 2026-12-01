@@ -57,7 +57,6 @@ export const query = graphql`
         ... on SanityPortraitsBlock {
           _key
           _type
-          reverseImages
           imageLeft {
             alt
             asset {
