@@ -10,6 +10,7 @@ interface LayoutProps {
   children: ReactNode
   className: string
   overlay?: ReactNode
+  theme?: "dark"
 }
 
 // Menu scroll handoff.
@@ -75,7 +76,7 @@ const useMenuScrollHandoff = (open: boolean) => {
 }
 
 export default function Layout(props: LayoutProps) {
-  const { children, className, overlay } = props
+  const { children, className, overlay, theme } = props
   const { navigationOpen } = useContext(ThemeContext)
   const { wrapperRef, onScroll, framed } = useMenuScrollHandoff(navigationOpen)
 
@@ -84,7 +85,7 @@ export default function Layout(props: LayoutProps) {
   }, [])
 
   return (
-    <div className={`page-${className} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>
+    <div className={`page-${className} ${theme ? `page--${theme}` : ""} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>
       <Navigation />
       <Header />
       <div

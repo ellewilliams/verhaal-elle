@@ -39,3 +39,14 @@ header {
   background: none;
   @extend %paragraph-base;
 }
+
+// Dark pages.
+.page--dark {
+  .logo-homepage-link svg path {
+    fill: $cream;
+  }
+
+  .menu-btn {
+    color: $cream;
+  }
+}

@@ -1,4 +1,6 @@
 import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list"
+import { ColourSwatchInput } from "../../components/ColourSwatchInput"
+import { projectColours } from "../colours"
 
 export default {
   name: "project",
@@ -24,6 +26,14 @@ export default {
       title: "Location",
       type: "string",
       validation: (Rule: { required: () => void; }) => Rule.required(),
+    },
+    {
+      name: "colour",
+      title: "Colour",
+      description: "Background colour for the top of the project page",
+      type: "string",
+      options: { list: projectColours },
+      components: { input: ColourSwatchInput },
     },
     {
       name: "description",

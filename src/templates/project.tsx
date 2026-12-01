@@ -6,6 +6,25 @@ import { PortraitsBlock } from "../components/portraitsBlock"
 import { SingleLandscapeBlock } from "../components/singleLandscapeBlock"
 import { Pagination } from "../components/pagination"
 import { projectImageAlt } from "../utils/projectImageAlt"
+import { prefersLightText } from "../utils/colour"
+
+const ProjectTitle = ({ heading, location }: { heading: string; location?: string }) => {
+  if (!location) return <h1 className="project-title">{heading}</h1>
+  const stacked = `${heading} ${location}`.trim().split(/\s+/).length > 2
+
+  return (
+    <h1 className="project-title">
+      {stacked ? (
+        <>
+          {heading},<br />
+          {location}
+        </>
+      ) : (
+        `${heading}, ${location}`
+      )}
+    </h1>
+  )
+}
 
 export default function Project(props: any) {
   const { data, pageContext } = props
@@ -13,32 +32,38 @@ export default function Project(props: any) {
   const project = data.sanityProject
   const blocks = project.block ?? []
   const imageAlt = projectImageAlt(project.heading, project.location)
+  const lightText = prefersLightText(project.colour)
 
   return (
-    <Layout className="project">
+    <Layout className="project" theme={lightText ? "dark" : undefined}>
       <SEO title={project.heading} />
-      <div className="container-fluid">
+      <section
+        className={`project-hero${lightText ? " project-hero--dark" : ""}`}
+        style={project.colour ? { backgroundColor: project.colour } : undefined}
+      >
+        <ProjectTitle heading={project.heading} location={project.location} />
+      </section>
+      <div className="project-blocks">
+        {blocks.map((block: any) => {
+          if (block._type === "portraitsBlock") {
+            return <PortraitsBlock {...block} imageAlt={imageAlt} key={block._key} />
+          }
+
+          if (block._type === "singleLandscapeBlock") {
+            return <SingleLandscapeBlock {...block} imageAlt={imageAlt} key={block._key} />
+          }
+
+          return null
+        })}
+      </div>
+      <div className="container-fluid project-info">
         <div className="row justify-content-center align-items-center">
           <div className="col-sm-10 col-lg-8">
-            <h1 className="text-center heading">{project.heading}</h1>
             <p className="text-center description">{project.description}</p>
             <p className="text-center details">{project.projectDetails}</p>
           </div>
         </div>
       </div>
-      {blocks.length > 0 && blocks.map((block: any) => {
-        if (block._type === "portraitsBlock") {
-          return (
-            <PortraitsBlock {...block} imageAlt={imageAlt} key={block._key} />
-          )
-        }
-
-        if (block._type === "singleLandscapeBlock") {
-          return (
-            <SingleLandscapeBlock {...block} imageAlt={imageAlt} key={block._key} />
-          )
-        }
-      })}
       <Pagination next={next} previous={previous} />
     </Layout>
   )
@@ -53,6 +78,7 @@ export const query = graphql`
       }
       heading
 			location
+      colour
       description
       projectDetails
       block {
@@ -62,18 +88,20 @@ export const query = graphql`
           imageLeft {
             asset {
               gatsbyImageData(
+                layout: FULL_WIDTH
+                aspectRatio: 0.6667
                 placeholder: NONE
                 formats: [AUTO, WEBP]
-                width: 800
               )
             }
           }
           imageRight {
             asset {
               gatsbyImageData(
+                layout: FULL_WIDTH
+                aspectRatio: 0.6667
                 placeholder: NONE
                 formats: [AUTO, WEBP]
-                width: 800
               )
             }
           }
@@ -84,9 +112,9 @@ export const query = graphql`
           image {
             asset {
               gatsbyImageData(
+                layout: FULL_WIDTH
                 placeholder: NONE
                 formats: [AUTO, WEBP]
-                width: 1200
               )
             }
           }

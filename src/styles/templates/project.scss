@@ -1,16 +1,10 @@
 .container-scope-project {
+  padding: 0;
+
   .subheading {
     margin-bottom: var(--spacer-2);
     @include fluid-font-size(1.063rem, 1.188rem);
     line-height: rfs-fluid-value(22.8px);
-  }
-
-  .heading {
-    margin-bottom: var(--spacer-3);
-    @extend %heading-large;
-    @include media-breakpoint-up(md) {
-      margin-bottom: var(--spacer-5);
-    }
   }
 
   .description {
@@ -25,6 +19,7 @@
       margin-bottom: var(--spacer-5);
     }
   }
+
   .details {
     margin-bottom: var(--spacer-6);
     line-height: 120%;
@@ -37,14 +32,54 @@
       margin-bottom: var(--spacer-8);
     }
   }
+
   .pagination-subheading {
     margin-top: var(--spacer-8);
   }
 }
+
+// Project hero.
+.project-hero {
+  padding: clamp(140px, 15vw, 220px) var(--edge-x) var(--edge-y);
+  text-align: center;
+}
+
+.project-title {
+  @extend %heading-large;
+  margin: 0;
+  color: $secondary;
+
+  .project-hero--dark & {
+    color: $cream;
+  }
+}
+
+// Project images.
+.project-blocks {
+  display: grid;
+  gap: 5px;
+}
+
+.project-landscape,
+.project-portrait {
+  display: block;
+  width: 100%;
+}
+
+.project-portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+// Project info.
+.project-info {
+  padding-top: var(--spacer-7);
+}
+
 .pagination {
   .gatsby-image-wrapper {
     height: 0;
     padding-bottom: 60%;
   }
 }
-

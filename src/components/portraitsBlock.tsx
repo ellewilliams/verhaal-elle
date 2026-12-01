@@ -1,57 +1,30 @@
 import * as React from "react"
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
+import { withSizes } from "../utils/imageSizes"
+
+type Image = {
+  asset: {
+    gatsbyImageData: IGatsbyImageData
+  }
+}
 
 interface PortraitsBlockProps {
   imageAlt: string
-  _key: string
-  _type: string
-  blockTitle: string
-  description: string
-  imageLeft: {
-    asset: {
-      gatsbyImageData: IGatsbyImageData
-    }
-  }
-  imageRight: {
-    asset: {
-      gatsbyImageData: IGatsbyImageData
-    }
-  }
+  imageLeft?: Image
+  imageRight?: Image
 }
 
-export const PortraitsBlock = (props: PortraitsBlockProps) => {
-  const { blockTitle, description, imageLeft, imageRight, imageAlt } = props
-
-  return (
-    <div className="container-fluid portraits-block">
-      {blockTitle && (
-        <div className="row justify-content-center align-items-center">
-          <div className="col-12 col-md-8 col-xl-6 text-container">
-            <h1 className="heading text-center">{blockTitle}</h1>
-            <p className="text-center description">{description}</p>
-          </div>
-        </div>
-      )}
-      <div className="row justify-content-center align-items-center">
-        <div className="col-md-5">
-          {imageLeft && (
-            <GatsbyImage
-              image={imageLeft.asset.gatsbyImageData}
-              alt={imageAlt}
-              className="feature-image-portrait"
-            />
-          )}
-        </div>
-        <div className="col-md-5">
-          {imageRight && (
-            <GatsbyImage
-              image={imageRight.asset.gatsbyImageData}
-              alt={imageAlt}
-              className="feature-image-portrait"
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
+export const PortraitsBlock = ({ imageLeft, imageRight, imageAlt }: PortraitsBlockProps) => (
+  <div className="project-portraits">
+    {[imageLeft, imageRight].map((image, index) =>
+      image?.asset ? (
+        <GatsbyImage
+          key={index}
+          image={withSizes(image.asset.gatsbyImageData, "50vw")}
+          alt={imageAlt}
+          className="project-portrait"
+        />
+      ) : null
+    )}
+  </div>
+)
