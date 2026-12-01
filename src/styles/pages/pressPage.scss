@@ -119,6 +119,7 @@
     }
 
     .awards-header {
+      @extend %small-font;
       font-size: rfs-value(13px);
       line-height: 130%;
 

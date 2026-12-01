@@ -21,58 +21,25 @@ exports.createPages = async ({ graphql, actions }) => {
 
   const projects = await graphql(`
     {
-      allSanityProject {
-        edges {
-          next {
-            id
-            slug {
-              current
-            }
-            featureImage {
-              asset {
-                gatsbyImageData(
-                  placeholder: NONE
-                  formats: [AUTO, WEBP]
-                )
-              }
-            }
-            heading
-						location
-          }
-          previous {
-            id
-            slug {
-              current
-            }
-            featureImage {
-              asset {
-                gatsbyImageData(
-                  placeholder: NONE
-                  formats: [AUTO, WEBP]
-                )
-              }
-            }
-            heading
-            location
-          }
-          node {
-            id
-            slug {
-              current
-            }
+      allSanityProject(sort: { orderRank: ASC }) {
+        nodes {
+          id
+          slug {
+            current
           }
         }
       }
     }
   `)
-  projects.data.allSanityProject.edges.forEach(({ node, next, previous }) => {
+  const nodes = projects.data.allSanityProject.nodes
+  nodes.forEach((node, index) => {
+    const next = nodes[(index + 1) % nodes.length]
     createPage({
       path: `projects/${node.slug.current}`,
       component: path.resolve('./src/templates/project.tsx'),
       context: {
         id: node.id,
-        next: next,
-        previous: previous,
+        nextSlug: next.slug.current,
       },
     })
   })

@@ -1,41 +1,5 @@
 .container-scope-project {
   padding: 0;
-
-  .subheading {
-    margin-bottom: var(--spacer-2);
-    @include fluid-font-size(1.063rem, 1.188rem);
-    line-height: rfs-fluid-value(22.8px);
-  }
-
-  .description {
-    margin-bottom: var(--spacer-4);
-    line-height: 130%;
-    white-space: pre-line;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    @extend %paragraph-base;
-    @include media-breakpoint-up(md) {
-      margin-bottom: var(--spacer-5);
-    }
-  }
-
-  .details {
-    margin-bottom: var(--spacer-6);
-    line-height: 120%;
-    white-space: pre-line;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    @extend %small-copy;
-    @include media-breakpoint-up(md) {
-      margin-bottom: var(--spacer-8);
-    }
-  }
-
-  .pagination-subheading {
-    margin-top: var(--spacer-8);
-  }
 }
 
 // Project hero.
@@ -91,14 +55,57 @@
   gap: 5px;
 }
 
-// Project info.
-.project-info {
-  padding-top: var(--spacer-7);
+// Project footer.
+.project-footer {
+  padding: var(--edge-y) var(--edge-x);
+  color: $secondary;
+
+  &--dark {
+    color: $cream;
+  }
+
+  p {
+    margin: 0;
+    white-space: pre-line;
+  }
 }
 
-.pagination {
-  .gatsby-image-wrapper {
-    height: 0;
-    padding-bottom: 60%;
+.project-footer-columns {
+  display: grid;
+  gap: var(--spacer-5);
+
+  @include media-breakpoint-up(md) {
+    grid-template-columns: calc(50% - var(--edge-x)) 1fr;
+    gap: 0;
+  }
+}
+
+.project-footer-name,
+.project-footer-description,
+.project-footer-awards {
+  @extend %paragraph-base;
+}
+
+.project-footer .project-footer-details {
+  @extend %small-copy;
+  margin-top: var(--spacer-4);
+}
+
+.project-footer .project-footer-label {
+  @extend %small-copy;
+  margin-top: var(--spacer-5);
+}
+
+.project-footer-next {
+  @extend %small-copy;
+  display: inline-block;
+  margin-top: clamp(80px, 9vw, 160px);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: inherit;
   }
 }

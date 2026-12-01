@@ -3,6 +3,7 @@ import ThemeContext from "../context/ThemeContext"
 import { Header } from "../components/header"
 import { Navigation } from "../components/navigation"
 import { syncLenis } from "../utils/smoothScroll"
+import "@fontsource/archivo/300.css"
 import "../styles/index.scss"
 import "slick-carousel/slick/slick.css"
 

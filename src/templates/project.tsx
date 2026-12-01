@@ -1,10 +1,9 @@
 import React from "react"
-import { graphql } from "gatsby"
+import { graphql, Link } from "gatsby"
 import Layout from "../components/layout"
 import SEO from "../components/seo"
 import { PortraitsBlock } from "../components/portraitsBlock"
 import { SingleLandscapeBlock } from "../components/singleLandscapeBlock"
-import { Pagination } from "../components/pagination"
 import { projectImageAlt } from "../utils/projectImageAlt"
 import { prefersLightText } from "../utils/colour"
 
@@ -29,11 +28,13 @@ const ProjectTitle = ({ heading, location }: { heading: string; location?: strin
 
 export default function Project(props: any) {
   const { data, pageContext } = props
-  const { next, previous } = pageContext
+  const { nextSlug } = pageContext
   const project = data.sanityProject
   const blocks = project.block ?? []
   const imageAlt = projectImageAlt(project.heading, project.location)
   const lightText = prefersLightText(project.colour)
+  const [details, ...rest] = (project.projectDetails ?? "").trim().split(/\n\s*\n/)
+  const awards = rest.join("\n").trim()
 
   return (
     <Layout className="project" theme={lightText ? "dark" : undefined}>
@@ -57,15 +58,33 @@ export default function Project(props: any) {
           return null
         })}
       </div>
-      <div className="container-fluid project-info">
-        <div className="row justify-content-center align-items-center">
-          <div className="col-sm-10 col-lg-8">
-            <p className="text-center description">{project.description}</p>
-            <p className="text-center details">{project.projectDetails}</p>
+      <section
+        className={`project-footer${lightText ? " project-footer--dark" : ""}`}
+        style={project.colour ? { backgroundColor: project.colour } : undefined}
+      >
+        <div className="project-footer-columns">
+          <div>
+            <p className="project-footer-name">
+              {[project.heading, project.location].filter(Boolean).join(", ")}
+            </p>
+            {details && <p className="project-footer-details">{details}</p>}
+          </div>
+          <div>
+            {project.description && <p className="project-footer-description">{project.description}</p>}
+            {awards && (
+              <>
+                <p className="project-footer-label">Awards</p>
+                <p className="project-footer-awards">{awards}</p>
+              </>
+            )}
           </div>
         </div>
-      </div>
-      <Pagination next={next} previous={previous} />
+        {nextSlug && (
+          <Link className="project-footer-next" to={`/projects/${nextSlug}`}>
+            Next Project
+          </Link>
+        )}
+      </section>
     </Layout>
   )
 }

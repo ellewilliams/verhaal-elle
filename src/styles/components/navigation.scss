@@ -128,6 +128,7 @@ nav.menu {
   }
 
   .copyright {
+    @extend %small-font;
     font-size: rfs-value(11px);
     line-height: 130%;
     opacity: 0.4;
