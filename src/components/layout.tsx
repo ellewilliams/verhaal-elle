@@ -75,17 +75,54 @@ const useMenuScrollHandoff = (open: boolean) => {
   return { wrapperRef, onScroll, framed }
 }
 
+// Header over images.
+const useHeaderOverImages = () => {
+  const [over, setOver] = useState(false)
+
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const logo = document.querySelector(".logo-homepage-link")
+      if (!logo) return
+      const box = logo.getBoundingClientRect()
+      const y = box.top + box.height / 2
+      const hit = Array.from(document.querySelectorAll("[data-header-light]")).some((region) => {
+        const first = region.firstElementChild
+        const last = region.lastElementChild
+        if (!first || !last) return false
+        return y >= first.getBoundingClientRect().top && y <= last.getBoundingClientRect().bottom
+      })
+      setOver(hit)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    document.addEventListener("scroll", schedule, { capture: true, passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener("scroll", schedule, { capture: true })
+      window.removeEventListener("resize", schedule)
+    }
+  }, [])
+
+  return over
+}
+
 export default function Layout(props: LayoutProps) {
   const { children, className, overlay, theme } = props
   const { navigationOpen } = useContext(ThemeContext)
   const { wrapperRef, onScroll, framed } = useMenuScrollHandoff(navigationOpen)
+  const headerOverImages = useHeaderOverImages()
 
   useEffect(() => {
     syncLenis()
   }, [])
 
   return (
-    <div className={`page-${className} ${theme ? `page--${theme}` : ""} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>
+    <div className={`page-${className} ${theme ? `page--${theme}` : ""} ${headerOverImages ? "page--header-light" : ""} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>
       <Navigation />
       <Header />
       <div

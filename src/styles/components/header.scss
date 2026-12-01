@@ -50,3 +50,18 @@ header {
     color: $cream;
   }
 }
+
+// Over images.
+.page--header-light {
+  .logo-homepage-link svg path {
+    fill: $primary;
+  }
+
+  .menu-btn {
+    color: $primary;
+  }
+}
+
+.logo-homepage-link svg path {
+  transition: fill 0.3s var(--ease);
+}

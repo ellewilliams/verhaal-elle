@@ -24,7 +24,7 @@ const ProjectsPage = () => {
   return (
     <Layout className="projects">
       <SEO title="Projects" />
-      <div className="projects-grid">
+      <div className="projects-grid" data-header-light>
         {allSanityProject.nodes.map((project: ProjectQueryNodes) => (
           <Link className="project-tile" to={project.slug.current} key={project.id}>
             <GatsbyImage

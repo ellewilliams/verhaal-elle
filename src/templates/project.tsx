@@ -44,7 +44,7 @@ export default function Project(props: any) {
       >
         <ProjectTitle heading={project.heading} location={project.location} />
       </section>
-      <div className="project-blocks">
+      <div className="project-blocks" data-header-light>
         {blocks.map((block: any) => {
           if (block._type === "portraitsBlock") {
             return <PortraitsBlock {...block} imageAlt={imageAlt} key={block._key} />
