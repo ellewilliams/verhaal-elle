@@ -72,7 +72,7 @@
 
 .project-footer-columns {
   display: grid;
-  gap: var(--spacer-5);
+  gap: var(--spacer-4);
 
   @include media-breakpoint-up(md) {
     grid-template-columns: calc(50% - var(--edge-x)) 1fr;
@@ -88,22 +88,34 @@
 
 .project-footer .project-footer-details {
   @extend %small-copy;
-  margin-top: var(--spacer-4);
+  margin-top: var(--spacer-3);
+
+  @include media-breakpoint-up(md) {
+    margin-top: var(--spacer-4);
+  }
 }
 
 .project-footer .project-footer-label {
   @extend %small-copy;
-  margin-top: var(--spacer-5);
+  margin-top: var(--spacer-4);
+
+  @include media-breakpoint-up(md) {
+    margin-top: var(--spacer-5);
+  }
 }
 
 .project-footer-next {
   @extend %small-copy;
   display: inline-block;
-  margin-top: clamp(80px, 9vw, 160px);
+  margin-top: 64px;
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+
+  @include media-breakpoint-up(md) {
+    margin-top: clamp(80px, 9vw, 160px);
+  }
 
   &:hover {
     color: inherit;
