@@ -44,7 +44,7 @@
   text-align: center;
 
   @include media-breakpoint-up(md) {
-    padding-top: 173px;
+    padding-top: max(173px, 12vw);
   }
 }
 
