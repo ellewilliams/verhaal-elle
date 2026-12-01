@@ -97,7 +97,7 @@
 
 .project-footer .project-footer-label {
   @extend %small-copy;
-  margin-top: var(--spacer-4);
+  margin-top: 21px;
 
   @include media-breakpoint-up(md) {
     margin-top: var(--spacer-5);
@@ -107,7 +107,7 @@
 .project-footer-next {
   @extend %small-copy;
   display: inline-block;
-  margin-top: 64px;
+  margin-top: 52px;
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
