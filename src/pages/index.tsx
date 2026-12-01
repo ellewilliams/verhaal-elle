@@ -40,11 +40,12 @@ const responsiveImage = (image: IGatsbyImageData): IGatsbyImageData => {
 }
 
 // Smooth scroll loop.
+const LOOP_COPIES = [0, 1, 2]
+
 const useSmoothLoopingScroll = (count: number) => {
   React.useEffect(() => {
     if (count === 0) return
 
-    const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
     let loopHeight = 0
 
     const measure = () => {
@@ -55,20 +56,29 @@ const useSmoothLoopingScroll = (count: number) => {
         first && second ? second.getBoundingClientRect().top - first.getBoundingClientRect().top : 0
     }
 
+    measure()
+    if (loopHeight > 0 && (window.scrollY < loopHeight || window.scrollY >= loopHeight * 2)) {
+      window.scrollTo({ top: loopHeight + (window.scrollY % loopHeight), behavior: "instant" as ScrollBehavior })
+    }
+
+    const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
     const animation = (lenis as unknown as { animate: { value: number; from: number; to: number } }).animate
 
+    const shift = (by: number) => {
+      lenis.targetScroll += by
+      lenis.animatedScroll += by
+      animation.value += by
+      animation.from += by
+      animation.to += by
+      window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" as ScrollBehavior })
+    }
+
     const unsubscribe = lenis.on("scroll", () => {
-      if (loopHeight > 0 && lenis.animatedScroll >= loopHeight) {
-        lenis.targetScroll -= loopHeight
-        lenis.animatedScroll -= loopHeight
-        animation.value -= loopHeight
-        animation.from -= loopHeight
-        animation.to -= loopHeight
-        window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" as ScrollBehavior })
-      }
+      if (loopHeight <= 0 || document.querySelector(".content-wrapper.menu--framed")) return
+      if (lenis.animatedScroll >= loopHeight * 2) shift(-loopHeight)
+      else if (lenis.animatedScroll < loopHeight) shift(loopHeight)
     })
 
-    measure()
     window.addEventListener("resize", measure)
     return () => {
       window.removeEventListener("resize", measure)
@@ -99,14 +109,14 @@ const IndexPage = () => {
   return (
     <Layout className="home" overlay={tagline}>
       <SEO title="Verhaal: Stories, Formed." noTemplate />
-      {[0, 1].map((copy) =>
+      {LOOP_COPIES.map((copy) =>
         blocks.map((block, index) => (
           <GatsbyImage
             key={`${block._key}-${copy}`}
             className="home-image"
-            aria-hidden={copy === 1 ? true : undefined}
+            aria-hidden={copy > 0 ? true : undefined}
             image={responsiveImage(block.image!.asset!.gatsbyImageData)}
-            alt={copy === 1 ? "" : block.image?.alt || ""}
+            alt={copy > 0 ? "" : block.image?.alt || ""}
             objectFit="cover"
             loading="eager"
             {...{ fetchpriority: copy === 0 && index === 0 ? "high" : "auto" }}
