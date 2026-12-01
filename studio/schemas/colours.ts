@@ -1,5 +1,4 @@
 export const projectColours = [
-  {title: "Cream", value: "#ECDFC3"},
   {title: "Sand", value: "#BE9F79"},
   {title: "Powder Blue", value: "#9EB1C1"},
   {title: "Sage", value: "#9DB49E"},
