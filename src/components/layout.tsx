@@ -2,6 +2,7 @@ import React, { ReactNode, useContext, useEffect, useLayoutEffect, useRef, useSt
 import ThemeContext from "../context/ThemeContext"
 import { Header } from "../components/header"
 import { Navigation } from "../components/navigation"
+import { syncLenis } from "../utils/smoothScroll"
 import "../styles/index.scss"
 import "slick-carousel/slick/slick.css"
 
@@ -77,6 +78,10 @@ export default function Layout(props: LayoutProps) {
   const { children, className, overlay } = props
   const { navigationOpen } = useContext(ThemeContext)
   const { wrapperRef, onScroll, framed } = useMenuScrollHandoff(navigationOpen)
+
+  useEffect(() => {
+    syncLenis()
+  }, [])
 
   return (
     <div className={`page-${className} ${navigationOpen ? "page--menu-open" : ""}`} style={{ overflow: "hidden" }}>

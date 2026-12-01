@@ -3,8 +3,7 @@ import Layout from "../components/layout"
 import SEO from "../components/seo"
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 import { useIndexPageQuery } from "../queries/useIndexPageQuery"
-import Lenis from "lenis"
-import "lenis/dist/lenis.css"
+import { shiftLenis, syncLenis } from "../utils/smoothScroll"
 
 // Responsive images.
 const MAX_IMAGE_WIDTH = 2560
@@ -41,22 +40,6 @@ const responsiveImage = (image: IGatsbyImageData): IGatsbyImageData => {
 
 // Smooth scroll loop.
 const LOOP_COPIES = [0, 1, 2]
-let reloadHandled = false
-
-const isReload = () => {
-  const entry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
-  return entry?.type === "reload"
-}
-
-const savedScroll = () => {
-  try {
-    const key = window.history.state?.key ?? "initial"
-    const value = window.sessionStorage.getItem(`@@scroll|${window.location.pathname}|${key}`)
-    return value === null ? null : Number(JSON.parse(value))
-  } catch {
-    return null
-  }
-}
 
 const useSmoothLoopingScroll = (count: number) => {
   React.useEffect(() => {
@@ -74,12 +57,9 @@ const useSmoothLoopingScroll = (count: number) => {
 
     measure()
     if (loopHeight > 0) {
-      const startAtTop = !reloadHandled && isReload()
-      reloadHandled = true
-      const from = startAtTop ? 0 : savedScroll() ?? window.scrollY
-      window.scrollTo({ top: loopHeight + (from % loopHeight), behavior: "instant" as ScrollBehavior })
+      window.scrollTo({ top: loopHeight, behavior: "instant" as ScrollBehavior })
 
-      if (startAtTop && document.readyState !== "complete") {
+      if (document.readyState !== "complete") {
         let interacted = false
         const markInteracted = () => (interacted = true)
         const events = ["wheel", "touchstart", "keydown", "pointerdown"]
@@ -95,29 +75,20 @@ const useSmoothLoopingScroll = (count: number) => {
       }
     }
 
-    const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
-    const animation = (lenis as unknown as { animate: { value: number; from: number; to: number } }).animate
-
-    const shift = (by: number) => {
-      lenis.targetScroll += by
-      lenis.animatedScroll += by
-      animation.value += by
-      animation.from += by
-      animation.to += by
-      window.scrollTo({ top: lenis.animatedScroll, behavior: "instant" as ScrollBehavior })
-    }
+    const lenis = syncLenis()
+    if (!lenis) return
 
     const unsubscribe = lenis.on("scroll", () => {
-      if (loopHeight <= 0 || document.querySelector(".content-wrapper.menu--framed")) return
-      if (lenis.animatedScroll >= loopHeight * 2) shift(-loopHeight)
-      else if (lenis.animatedScroll < loopHeight) shift(loopHeight)
+      if (loopHeight <= 0 || !document.querySelector(".page-home .home-image")) return
+      if (document.querySelector(".content-wrapper.menu--framed")) return
+      if (lenis.animatedScroll >= loopHeight * 2) shiftLenis(lenis, -loopHeight)
+      else if (lenis.animatedScroll < loopHeight) shiftLenis(lenis, loopHeight)
     })
 
     window.addEventListener("resize", measure)
     return () => {
       window.removeEventListener("resize", measure)
       unsubscribe()
-      lenis.destroy()
     }
   }, [count])
 }
