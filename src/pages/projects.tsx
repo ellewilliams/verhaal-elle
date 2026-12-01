@@ -6,7 +6,7 @@ import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 import { useAllProjectQuery, ProjectQueryNodes } from "../queries/useAllProjectQuery"
 
 // Tile image sizes.
-const TILE_SIZES = "(max-width: 767px) 50vw, 33vw"
+const TILE_SIZES = "(max-width: 767px) 50vw, (min-width: 1800px) 25vw, 33vw"
 
 const tileImage = (image: IGatsbyImageData): IGatsbyImageData => ({
   ...image,
