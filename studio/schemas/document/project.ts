@@ -7,7 +7,8 @@ export default {
   fields: [
     {
       name: "featureImage",
-      title: "Feature Image",
+      title: "Thumbnail",
+      description: "Shown on the projects page grid",
       type: "figure",
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },

@@ -1,24 +1,4 @@
 .container-scope-project {
-  .feature-image, .parallax {
-    margin-top: calc(var(--header-offset) * -1);
-    margin-left: calc(var(--spacer-7) * -1);
-    margin-right: calc(var(--spacer-7) * -1);
-    height: 85vh;
-    max-height: 800px;
-    margin-bottom: var(--spacer-7);
-    @include media-breakpoint-down(sm) {
-      height: 65vh;
-      margin-bottom: var(--spacer-6);
-    }
-
-    .gatsby-image-wrapper {
-      width: calc(100vw + 8rem)!important;
-
-      div, img {
-      }
-    }
-  }
-
   .subheading {
     margin-bottom: var(--spacer-2);
     @include fluid-font-size(1.063rem, 1.188rem);
@@ -59,17 +39,6 @@
   }
   .pagination-subheading {
     margin-top: var(--spacer-8);
-  }
-}
-.parallax {
-  overflow: hidden;
-  position: relative;
-
-  .imageWrapper {
-    width: 100%;
-    height: auto;
-    transform: scale(1.15);
-    transform-origin: top;
   }
 }
 .pagination {
