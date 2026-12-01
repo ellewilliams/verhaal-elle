@@ -16,7 +16,8 @@ const ProjectTitle = ({ heading, location }: { heading: string; location?: strin
     <h1 className="project-title">
       {stacked ? (
         <>
-          {heading},<br />
+          {heading},{" "}
+          <br className="project-title-break" />
           {location}
         </>
       ) : (

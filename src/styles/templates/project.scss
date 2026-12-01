@@ -40,7 +40,7 @@
 
 // Project hero.
 .project-hero {
-  padding: clamp(140px, 15vw, 220px) var(--edge-x) var(--edge-y);
+  padding: clamp(112px, 12vw, 176px) var(--edge-x) var(--edge-y);
   text-align: center;
 }
 
@@ -52,6 +52,12 @@
 
   .project-hero--dark & {
     color: $cream;
+  }
+}
+
+.project-title-break {
+  @include media-breakpoint-down(md) {
+    display: none;
   }
 }
 
