@@ -26,8 +26,7 @@
   }
 
   &-heading {
-    text-transform: uppercase;
-    @include fluid-font-size(2.5rem, 3.75rem);
+    @extend %heading-large;
     margin-bottom: var(--spacer-9);
     @include media-breakpoint-up(md) {
       margin-bottom: var(--spacer-9);
