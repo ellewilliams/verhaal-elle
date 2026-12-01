@@ -9,7 +9,8 @@ export default {
       name: "featureImage",
       title: "Thumbnail",
       description: "Shown on the projects page grid",
-      type: "figure",
+      type: "image",
+      options: { hotspot: true },
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },
     {

@@ -35,7 +35,6 @@ exports.createPages = async ({ graphql, actions }) => {
                   formats: [AUTO, WEBP]
                 )
               }
-              alt
             }
             heading
 						location
@@ -52,9 +51,9 @@ exports.createPages = async ({ graphql, actions }) => {
                   formats: [AUTO, WEBP]
                 )
               }
-              alt
             }
             heading
+            location
           }
           node {
             id

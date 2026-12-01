@@ -1,16 +1,17 @@
 import * as React from "react"
 import { Link } from "gatsby"
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
+import { projectImageAlt } from "../utils/projectImageAlt"
 
 interface PaginationProps {
   next: {
     featureImage: {
-      alt: string
       asset: {
         gatsbyImageData: IGatsbyImageData
       }
     }
     heading: string
+    location?: string
     id: string
     slug: {
       current: string
@@ -18,12 +19,12 @@ interface PaginationProps {
   }
   previous: {
     featureImage: {
-      alt: string
       asset: {
         gatsbyImageData: IGatsbyImageData
       }
     }
     heading: string
+    location?: string
     id: string
     slug: {
       current: string
@@ -43,13 +44,13 @@ export const Pagination = (props: PaginationProps) => {
               {next ? (
                 <GatsbyImage
                   image={next.featureImage.asset.gatsbyImageData}
-                  alt={next.featureImage.alt}
+                  alt={projectImageAlt(next.heading, next.location)}
                   className="pagination-image"
                 />
               ) : (
                 <GatsbyImage
                   image={previous.featureImage.asset.gatsbyImageData}
-                  alt={previous.featureImage.alt}
+                  alt={projectImageAlt(previous.heading, previous.location)}
                   className="pagination-image"
                 />
               )}

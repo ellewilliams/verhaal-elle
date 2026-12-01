@@ -7,7 +7,6 @@ export type ProjectQueryNodes = {
     asset: {
       gatsbyImageData: IGatsbyImageData
     }
-    alt: string
   }
   slug: {
     current: string
@@ -38,7 +37,6 @@ export const useAllProjectQuery = (): ProjectQueryResult => {
                 formats: [AUTO, WEBP]
               )
             }
-            alt
           }
           slug {
             current
