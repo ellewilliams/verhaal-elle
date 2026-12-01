@@ -7,7 +7,6 @@ import figure from "./image/figure"
 import landscapeBlock from "./object/landscapeBlock"
 import portraitsBlock from "./object/portraitsBlock"
 import singleLandscapeBlock from "./object/singleLandscapeBlock"
-import featureBlock from "./object/featureBlock"
 import people from "./object/people"
 import article from "./object/article"
 import award from "./object/award"
@@ -22,7 +21,6 @@ export const schemaTypes = [
   // Image.
   figure,
   // Object.
-  featureBlock,
   portraitsBlock,
   landscapeBlock,
   singleLandscapeBlock,

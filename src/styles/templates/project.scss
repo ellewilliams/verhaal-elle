@@ -48,22 +48,3 @@
   }
 }
 
-.feature-block {
-  .divider-start {
-    @include media-breakpoint-down(md) {
-      margin: var(--spacer-5) 0 var(--spacer-5) 0!important;
-    }
-  }
-  .divider-end {
-    @include media-breakpoint-down(md) {
-      margin: var(--spacer-5) 0 var(--spacer-6) 0!important;
-    }
-  }
-  .description {
-    margin-bottom: var(--spacer-6)!important;
-    @include media-breakpoint-up(md) {
-      margin-bottom: var(--spacer-7)!important;
-    }
-  }
-}
-

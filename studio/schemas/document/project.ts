@@ -44,7 +44,6 @@ export default {
       of: [
         { type: "portraitsBlock" },
         { type: "singleLandscapeBlock" },
-        { type: "featureBlock" },
       ],
     },
     {
