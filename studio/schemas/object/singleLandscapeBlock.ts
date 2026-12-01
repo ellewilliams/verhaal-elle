@@ -5,7 +5,8 @@ export default {
   fields: [
     {
       name: "image",
-      type: "figure",
+      type: "image",
+      options: { hotspot: true },
       title: "Image Landscape",
       validation: (Rule: { required: () => void; }) => Rule.required(),
     },

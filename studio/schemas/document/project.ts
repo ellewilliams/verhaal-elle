@@ -29,7 +29,6 @@ export default {
       name: "description",
       title: "Description",
       type: "text",
-      validation: (Rule: { required: () => void; }) => Rule.required(),
     },
     {
       name: "projectDetails",

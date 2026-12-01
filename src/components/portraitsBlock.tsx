@@ -2,18 +2,17 @@ import * as React from "react"
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 
 interface PortraitsBlockProps {
+  imageAlt: string
   _key: string
   _type: string
   blockTitle: string
   description: string
   imageLeft: {
-    alt: string
     asset: {
       gatsbyImageData: IGatsbyImageData
     }
   }
   imageRight: {
-    alt: string
     asset: {
       gatsbyImageData: IGatsbyImageData
     }
@@ -21,7 +20,7 @@ interface PortraitsBlockProps {
 }
 
 export const PortraitsBlock = (props: PortraitsBlockProps) => {
-  const { blockTitle, description, imageLeft, imageRight } = props
+  const { blockTitle, description, imageLeft, imageRight, imageAlt } = props
 
   return (
     <div className="container-fluid portraits-block">
@@ -38,7 +37,7 @@ export const PortraitsBlock = (props: PortraitsBlockProps) => {
           {imageLeft && (
             <GatsbyImage
               image={imageLeft.asset.gatsbyImageData}
-              alt={imageLeft.alt}
+              alt={imageAlt}
               className="feature-image-portrait"
             />
           )}
@@ -47,7 +46,7 @@ export const PortraitsBlock = (props: PortraitsBlockProps) => {
           {imageRight && (
             <GatsbyImage
               image={imageRight.asset.gatsbyImageData}
-              alt={imageRight.alt}
+              alt={imageAlt}
               className="feature-image-portrait"
             />
           )}

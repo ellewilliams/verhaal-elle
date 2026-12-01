@@ -2,12 +2,12 @@ import * as React from "react"
 import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 
 interface SingleLandscapeBlockProps {
+  imageAlt: string
   _key: string
   _type: string
   blockTitle: string
   description: string
   image: {
-    alt: string
     asset: {
       gatsbyImageData: IGatsbyImageData
     }
@@ -15,7 +15,7 @@ interface SingleLandscapeBlockProps {
 }
 
 export const SingleLandscapeBlock = (props: SingleLandscapeBlockProps) => {
-  const { blockTitle, description, image } = props
+  const { blockTitle, description, image, imageAlt } = props
 
   return (
     <div className="container-fluid single-landscape-block">
@@ -33,7 +33,7 @@ export const SingleLandscapeBlock = (props: SingleLandscapeBlockProps) => {
         <div className="col-md-10">
           <GatsbyImage
             image={image.asset.gatsbyImageData}
-            alt={image.alt}
+            alt={imageAlt}
             className="feature-image-landscape"
           />
         </div>

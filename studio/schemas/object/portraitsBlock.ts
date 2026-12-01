@@ -6,13 +6,15 @@ export default {
   fields: [
     {
       name: 'imageLeft',
-      type: 'figure',
+      type: 'image',
+      options: { hotspot: true },
       title: 'Image Left (Portrait)',
       description: "Large left aligned image (portrait)",
     },
     {
       name: 'imageRight',
-      type: 'figure',
+      type: 'image',
+      options: { hotspot: true },
       title: 'Image Right (Portrait)',
       description: "Large right aligned image (portrait)",
     },

@@ -5,12 +5,14 @@ import SEO from "../components/seo"
 import { PortraitsBlock } from "../components/portraitsBlock"
 import { SingleLandscapeBlock } from "../components/singleLandscapeBlock"
 import { Pagination } from "../components/pagination"
+import { projectImageAlt } from "../utils/projectImageAlt"
 
 export default function Project(props: any) {
   const { data, pageContext } = props
   const { next, previous } = pageContext
   const project = data.sanityProject
   const blocks = project.block ?? []
+  const imageAlt = projectImageAlt(project.heading, project.location)
 
   return (
     <Layout className="project">
@@ -27,13 +29,13 @@ export default function Project(props: any) {
       {blocks.length > 0 && blocks.map((block: any) => {
         if (block._type === "portraitsBlock") {
           return (
-            <PortraitsBlock {...block} key={block._key} />
+            <PortraitsBlock {...block} imageAlt={imageAlt} key={block._key} />
           )
         }
 
         if (block._type === "singleLandscapeBlock") {
           return (
-            <SingleLandscapeBlock {...block} key={block._key} />
+            <SingleLandscapeBlock {...block} imageAlt={imageAlt} key={block._key} />
           )
         }
       })}
@@ -58,7 +60,6 @@ export const query = graphql`
           _key
           _type
           imageLeft {
-            alt
             asset {
               gatsbyImageData(
                 placeholder: NONE
@@ -68,7 +69,6 @@ export const query = graphql`
             }
           }
           imageRight {
-            alt
             asset {
               gatsbyImageData(
                 placeholder: NONE
@@ -82,7 +82,6 @@ export const query = graphql`
           _key
           _type
           image {
-            alt
             asset {
               gatsbyImageData(
                 placeholder: NONE
