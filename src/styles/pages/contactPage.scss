@@ -77,10 +77,13 @@
   }
 
   .socials {
+    @extend %paragraph-base;
+    display: inline-block;
     margin-bottom: var(--spacer-5);
+    text-decoration: underline;
 
     &:first-of-type {
-      margin-right: var(--spacer-2);
+      margin-right: var(--spacer-3);
     }
   }
 }

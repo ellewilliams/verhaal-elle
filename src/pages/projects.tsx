@@ -1,35 +1,41 @@
-import React, { MutableRefObject, useEffect, useRef } from "react"
+import React from "react"
 import Layout from "../components/layout"
 import SEO from "../components/seo"
-import { useOnScreen } from "../hooks/useOnScreen"
 import { Link } from "gatsby"
-import { GatsbyImage } from "gatsby-plugin-image"
+import { GatsbyImage, IGatsbyImageData } from "gatsby-plugin-image"
 import { useAllProjectQuery, ProjectQueryNodes } from "../queries/useAllProjectQuery"
+
+// Tile image sizes.
+const TILE_SIZES = "(max-width: 767px) 50vw, 33vw"
+
+const tileImage = (image: IGatsbyImageData): IGatsbyImageData => ({
+  ...image,
+  images: {
+    ...image.images,
+    fallback: image.images.fallback && { ...image.images.fallback, sizes: TILE_SIZES },
+    sources: image.images.sources?.map((source) => ({ ...source, sizes: TILE_SIZES })),
+  },
+})
 
 const ProjectsPage = () => {
   const { allSanityProject } = useAllProjectQuery()
-  const ref: any = useRef()
-  const onScreen: boolean = useOnScreen(ref)
 
   return (
     <Layout className="projects">
       <SEO title="Projects" />
-      <div className="container-projects container-fluid">
-          {allSanityProject.nodes.map((project: ProjectQueryNodes) => (
-            <div className="project" key={project.id}>
-              <Link to={project.slug.current}>
-                <GatsbyImage
-                  image={project.featureImage.asset.gatsbyImageData}
-                  alt={project.featureImage.alt}
-                  className="feature-image"
-                />
-                <div className="text-wrapper">
-                  <h1 className="text-center heading">{project.heading} </h1>
-									<p className="text-center paragraph">{project.location}</p>
-                </div>
-              </Link>
-            </div>
-          ))}
+      <div className="projects-grid">
+        {allSanityProject.nodes.map((project: ProjectQueryNodes) => (
+          <Link className="project-tile" to={project.slug.current} key={project.id}>
+            <GatsbyImage
+              image={tileImage(project.featureImage.asset.gatsbyImageData)}
+              alt={project.featureImage.alt || ""}
+              className="project-tile-image"
+            />
+            <p className="project-tile-label">
+              {[project.heading, project.location].filter(Boolean).join(", ")}
+            </p>
+          </Link>
+        ))}
       </div>
     </Layout>
   )

@@ -32,9 +32,10 @@ export const useAllProjectQuery = (): ProjectQueryResult => {
           featureImage {
             asset {
               gatsbyImageData(
+                layout: FULL_WIDTH
+                aspectRatio: 0.75
                 placeholder: NONE
                 formats: [AUTO, WEBP]
-                width: 800
               )
             }
             alt

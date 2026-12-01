@@ -3,8 +3,6 @@ import ThemeContext from "../context/ThemeContext"
 import { navigate } from "gatsby"
 import { useSiteSettingsQuery } from "../queries/useSiteSettingsQuery"
 import { useKeyPress } from "../hooks/useKeyPress"
-import InstagramIcon from "../images/insta-icon.inline.svg"
-import FacebookIcon from "../images/facebook-icon.inline.svg"
 
 export const Navigation = () => {
   const { toggleNavigation, navigationOpen } = useContext(ThemeContext)
@@ -86,11 +84,11 @@ export const Navigation = () => {
           </div>
           <div className="row justify-content-md-end">
             <div className="col-9 col-md-4">
-              <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Facebook">
-                <FacebookIcon className="socials" aria-hidden="true" />
+              <a href={instagramUrl} target="_blank" rel="noreferrer" className="socials">
+                Instagram
               </a>
-              <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Instagram">
-                <InstagramIcon className="socials" aria-hidden="true" />
+              <a href={facebookUrl} target="_blank" rel="noreferrer" className="socials">
+                Facebook
               </a>
             </div>
           </div>

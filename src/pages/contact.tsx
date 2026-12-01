@@ -3,8 +3,6 @@ import Layout from "../components/layout"
 import SEO from "../components/seo"
 import { useSiteSettingsQuery } from "../queries/useSiteSettingsQuery"
 import { useEffect } from "react"
-import instaGram from "../images/insta-icon-reverse.svg"
-import faceBook from "../images/facebook-icon-reverse.svg"
 
 const ContactPage = () => {
   const { sanitySiteSettings } = useSiteSettingsQuery()
@@ -48,11 +46,11 @@ const ContactPage = () => {
         </div>
         <div className="row align-items-center justify-content-center">
           <div className="col-10 col-md-8 col-lg-6 text-center">
-            <a href={facebookUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Facebook">
-              <img src={faceBook} alt="Facebook" className="socials" height={19} />
+            <a href={instagramUrl} target="_blank" rel="noreferrer" className="socials">
+              Instagram
             </a>
-            <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Visit us on Instagram">
-              <img src={instaGram} alt="Instagram" className="socials" height={19} />
+            <a href={facebookUrl} target="_blank" rel="noreferrer" className="socials">
+              Facebook
             </a>
           </div>
         </div>

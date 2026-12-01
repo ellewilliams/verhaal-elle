@@ -112,10 +112,18 @@ nav.menu {
   }
 
   .socials {
+    @extend %paragraph-base;
+    display: inline-block;
     margin-bottom: var(--spacer-3);
+    color: $secondary;
+    text-decoration: underline;
+
+    &:hover {
+      color: $secondary;
+    }
 
     &:first-of-type {
-      margin-right: var(--spacer-2);
+      margin-right: var(--spacer-3);
     }
   }
 
