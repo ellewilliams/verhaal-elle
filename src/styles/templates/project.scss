@@ -54,6 +54,10 @@
   margin: 0;
   color: $secondary;
 
+  @media (min-width: 1800px) {
+    font-size: 4.95rem;
+  }
+
   .project-hero--dark & {
     color: $cream;
   }
