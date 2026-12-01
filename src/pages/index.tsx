@@ -78,6 +78,21 @@ const useSmoothLoopingScroll = (count: number) => {
       reloadHandled = true
       const from = startAtTop ? 0 : savedScroll() ?? window.scrollY
       window.scrollTo({ top: loopHeight + (from % loopHeight), behavior: "instant" as ScrollBehavior })
+
+      if (startAtTop && document.readyState !== "complete") {
+        let interacted = false
+        const markInteracted = () => (interacted = true)
+        const events = ["wheel", "touchstart", "keydown", "pointerdown"]
+        events.forEach((name) => window.addEventListener(name, markInteracted, { once: true, passive: true }))
+        window.addEventListener(
+          "load",
+          () => {
+            events.forEach((name) => window.removeEventListener(name, markInteracted))
+            if (!interacted) window.scrollTo({ top: loopHeight, behavior: "instant" as ScrollBehavior })
+          },
+          { once: true }
+        )
+      }
     }
 
     const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
