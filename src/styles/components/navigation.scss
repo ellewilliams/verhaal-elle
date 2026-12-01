@@ -130,6 +130,7 @@ nav.menu {
   .copyright {
     @extend %small-font;
     font-size: rfs-value(11px);
+    letter-spacing: 0.01em;
     line-height: 130%;
     opacity: 0.4;
     color: var(--color-secondary);
