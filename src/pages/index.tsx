@@ -41,6 +41,22 @@ const responsiveImage = (image: IGatsbyImageData): IGatsbyImageData => {
 
 // Smooth scroll loop.
 const LOOP_COPIES = [0, 1, 2]
+let reloadHandled = false
+
+const isReload = () => {
+  const entry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
+  return entry?.type === "reload"
+}
+
+const savedScroll = () => {
+  try {
+    const key = window.history.state?.key ?? "initial"
+    const value = window.sessionStorage.getItem(`@@scroll|${window.location.pathname}|${key}`)
+    return value === null ? null : Number(JSON.parse(value))
+  } catch {
+    return null
+  }
+}
 
 const useSmoothLoopingScroll = (count: number) => {
   React.useEffect(() => {
@@ -57,8 +73,11 @@ const useSmoothLoopingScroll = (count: number) => {
     }
 
     measure()
-    if (loopHeight > 0 && (window.scrollY < loopHeight || window.scrollY >= loopHeight * 2)) {
-      window.scrollTo({ top: loopHeight + (window.scrollY % loopHeight), behavior: "instant" as ScrollBehavior })
+    if (loopHeight > 0) {
+      const startAtTop = !reloadHandled && isReload()
+      reloadHandled = true
+      const from = startAtTop ? 0 : savedScroll() ?? window.scrollY
+      window.scrollTo({ top: loopHeight + (from % loopHeight), behavior: "instant" as ScrollBehavior })
     }
 
     const lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1, autoRaf: true })
